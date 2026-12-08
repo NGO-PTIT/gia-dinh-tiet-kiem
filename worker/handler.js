@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import catalog from './catalog.json' with { type: 'json' };
+import { recordVisit, visitDay, visitReport, visitTable } from './visits.js';
 
 const { categories, collections, legacyCollections } = catalog;
 const collectionSlug = collections[0].slug;
@@ -27,6 +28,7 @@ async function initialize(sql) {
       ${fields.map(field => field.join(' ') + ' NOT NULL').join(',')},
       clicks BIGINT NOT NULL DEFAULT 0
     )`),
+    sql.query(visitTable),
     sql.query('CREATE TABLE IF NOT EXISTS catalog_seed_batches (name TEXT PRIMARY KEY)'),
     sql.query(seed + ' WHERE NOT EXISTS (SELECT 1 FROM products)', [JSON.stringify(catalog.products)]),
     sql.query(`WITH batch AS (
@@ -126,10 +128,12 @@ export function createWorker(connect) {
         if (slug !== collectionSlug) return error('Không tìm thấy bộ sưu tập.', 404);
       }
 
-      const admin = path === '/api/admin';
+      const analytics = path === '/api/admin/visits';
+      const visit = path === '/api/visits';
+      const admin = path === '/api/admin' || analytics;
       const catalogApi = path === '/api/catalog';
       const redirectId = path.startsWith('/go/') ? path.slice(4) : '';
-      if (!admin && !catalogApi && !productId.test(redirectId)) {
+      if (!admin && !catalogApi && !visit && !productId.test(redirectId)) {
         if (path.startsWith('/api/') || path.startsWith('/go/')) return error('Không tìm thấy trang.', 404);
         if (path.startsWith('/bo-suu-tap/')) {
           const index = new URL('/index.html', url);
@@ -138,7 +142,9 @@ export function createWorker(connect) {
         return env.ASSETS.fetch(request);
       }
 
-      if (request.method !== 'GET' && !(admin && request.method === 'POST')) {
+      const methodAllowed = visit ? request.method === 'POST'
+        : request.method === 'GET' || (path === '/api/admin' && request.method === 'POST');
+      if (!methodAllowed) {
         return error('Phương thức không được hỗ trợ.', 405);
       }
       if (admin) {
@@ -155,6 +161,20 @@ export function createWorker(connect) {
         if (!initialized) {
           await initialize(sql);
           initialized = true;
+        }
+        if (visit) {
+          const status = await recordVisit(request, sql);
+          return new Response(null, { status, headers: noStore });
+        }
+        if (analytics) {
+          const today = visitDay();
+          const day = url.searchParams.get('date') || today;
+          const parsed = new Date(day + 'T00:00:00Z');
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !Number.isFinite(parsed.getTime())
+            || parsed.toISOString().slice(0, 10) !== day || day > today || day < '2000-01-01') {
+            return error('Ngày thống kê không hợp lệ.', 400);
+          }
+          return json({ day, today, groups: await visitReport(sql, day) });
         }
         if (redirectId) {
           const [row] = await sql.query('UPDATE products SET clicks = clicks + 1 WHERE id = $1 AND visible = 1 RETURNING link', [redirectId]);

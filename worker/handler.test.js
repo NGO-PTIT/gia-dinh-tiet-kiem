@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createWorker } from './handler.js';
+import { visitDay } from './visits.js';
+
+test('thống kê đổi ngày lúc 0 giờ Việt Nam', () => {
+  assert.equal(visitDay(Date.parse('2026-12-08T16:59:59Z')), '2026-12-08');
+  assert.equal(visitDay(Date.parse('2026-12-08T17:00:00Z')), '2026-12-09');
+});
 
 const product = {
   id: '1', name: 'Khăn lau', image: '', description: 'Dùng để lau bếp.',
@@ -31,7 +37,7 @@ test('Worker đọc danh mục, thêm, sửa, ẩn, xóa và chuyển sang Shope
   let seeded = 0;
   const worker = createWorker(() => ({
     async transaction(queries) {
-      assert.equal(queries.length, 5);
+      assert.equal(queries.length, 6);
       seeded++;
     },
     async query(query, params = []) {
@@ -97,4 +103,57 @@ test('Worker đọc danh mục, thêm, sửa, ẩn, xóa và chuyển sang Shope
   const privateData = await (await get('/api/admin', { Authorization: authorization })).json();
   assert.equal(privateData.products.length, 1);
   assert.equal(seeded, 1);
+});
+
+test('lượt truy cập được gộp theo trình duyệt trong ngày và báo cáo cần đăng nhập', async () => {
+  const visits = new Map();
+  let initialized = false;
+  const worker = createWorker(() => ({
+    async transaction(queries) {
+      assert.ok((await Promise.all(queries)).some(query => query.includes('CREATE TABLE IF NOT EXISTS daily_visits')));
+      initialized = true;
+    },
+    async query(query, params) {
+      if (!initialized) return query;
+      if (/^INSERT INTO daily_visits/.test(query)) {
+        assert.match(query, /ON CONFLICT \(day, visitor_key\) DO UPDATE/);
+        const [day, key, country, device, source] = params;
+        assert.match(key, /^[a-f0-9]{64}$/);
+        assert.notEqual(key, visitor);
+        const row = visits.get(key) || { day, country, device, source, visitors: 1, views: 0 };
+        row.views++;
+        visits.set(key, row);
+        return [];
+      }
+      assert.match(query, /FROM daily_visits WHERE day = \$1/);
+      return [...visits.values()].filter(row => row.day === params[0]);
+    },
+  }));
+  const visitor = '10000000-0000-4000-8000-000000000001';
+  const record = (id, agent = 'iPhone Mobile', origin = 'https://example.invalid') => {
+    const request = new Request('https://example.invalid/api/visits', {
+      method: 'POST', headers: { Origin: origin, 'User-Agent': agent }, body: new URLSearchParams({ id, source: 'facebook' }),
+    });
+    request.cf = { country: 'VN' };
+    return worker.fetch(request, env);
+  };
+  assert.equal((await record('invalid')).status, 400);
+  assert.equal((await record(visitor, 'iPhone Mobile', 'https://unrelated.invalid')).status, 403);
+  assert.equal((await record(visitor, 'Googlebot')).status, 204);
+  assert.equal(visits.size, 0);
+  assert.equal((await record(visitor)).status, 204);
+  assert.equal((await record(visitor)).status, 204);
+
+  const reportUrl = 'https://example.invalid/api/admin/visits';
+  assert.equal((await worker.fetch(new Request(reportUrl), env)).status, 401);
+  const headers = { Authorization: authorization };
+  const report = await (await worker.fetch(new Request(reportUrl, { headers }), env)).json();
+  assert.equal(report.groups.length, 1);
+  const [row] = report.groups;
+  assert.equal(row.country, 'VN');
+  assert.equal(row.device, 'mobile');
+  assert.equal(row.source, 'facebook');
+  assert.equal(row.visitors, 1);
+  assert.equal(row.views, 2);
+  assert.equal((await worker.fetch(new Request(reportUrl + '?date=2026-02-30', { headers }), env)).status, 400);
 });

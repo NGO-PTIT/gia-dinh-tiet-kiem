@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { budgets, catalogUpdates, filterProducts, money } from './catalog.js';
 import Admin from './admin.jsx';
+import { trackVisit } from './visits.js';
 import './style.css';
 
 const family = 'gia-dinh-tiet-kiem';
@@ -154,6 +155,9 @@ function App() {
   const [data, setData] = useState(null);
   const [error, setError] = useState(false);
   useEffect(() => {
+    if (!admin) trackVisit();
+  }, [admin]);
+  useEffect(() => {
     if (admin) return;
     let controller;
     async function refresh() {
@@ -188,7 +192,7 @@ function App() {
     <main className="wrap">{admin ? <Admin /> : error ? <p className="empty" role="alert">Chưa tải được danh mục. <a href="">Tải lại trang</a></p> :
       data ? <Shop data={data} slug={path.split('/')[2] || ''} /> : <p className="empty" role="status">Đang tải sản phẩm…</p>}</main>
     <footer><div className="wrap footer"><Brand />
-      <p>Giá có thể thay đổi theo phân loại, ưu đãi và thời điểm.<br />Trang có thể nhận hoa hồng qua liên kết mua hàng.</p>
+      <p>Giá có thể thay đổi theo phân loại, ưu đãi và thời điểm.<br />Trang có thể nhận hoa hồng qua liên kết mua hàng.<br />Lượt truy cập được thống kê ẩn danh.</p>
       <a href="/admin">Quản lý sản phẩm</a>
     </div></footer>
   </>;

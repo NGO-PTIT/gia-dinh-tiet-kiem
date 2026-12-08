@@ -31,3 +31,9 @@ Dùng cùng cơ sở dữ liệu Neon để giữ sản phẩm, liên kết ti�
 Với `.dev.vars` đã có, chạy `npm run dev` và mở địa chỉ Wrangler in ra. Lệnh này build giao diện và chạy Worker cục bộ. Chạy lại lệnh sau khi sửa mã React để cập nhật bản build. Nếu muốn thử thao tác ghi mà không ảnh hưởng danh mục thật, trỏ `DATABASE_URL` cục bộ vào một nhánh Neon thử nghiệm.
 
 Chạy `npm test` để kiểm tra bộ lọc và các route của Worker bằng database giả lập, hoặc `npm run build` để build riêng giao diện.
+
+## Thống kê lượt truy cập
+
+Mở `/admin` và chọn ngày trong mục **Lượt truy cập**. Worker tự tạo bảng `daily_visits` khi khởi tạo. Mỗi trình duyệt dùng một mã ngẫu nhiên theo ngày, tính theo giờ Việt Nam. Mở nhiều trang trong ngày tăng lượt xem, còn số trình duyệt riêng chỉ tăng một lần. Báo cáo phân nhóm theo quốc gia Cloudflare ghi nhận, loại thiết bị và nguồn đầu tiên trong ngày. Có thể thêm `utm_source=facebook` vào link chia sẻ để gắn nguồn Facebook.
+
+Số liệu bắt đầu từ khi deploy tính năng và phụ thuộc vào JavaScript cùng khả năng lưu mã trong trình duyệt. Bảng thống kê lưu thông tin ẩn danh, không lưu tên, email hoặc địa chỉ IP.

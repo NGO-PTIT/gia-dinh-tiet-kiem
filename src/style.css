@@ -149,3 +149,14 @@ th, td { padding: 9px; border-bottom: 1px solid var(--line); text-align: left; }
   .price { font-size: 20px; }
   .product p { font-size: 13px; }
 }
+
+.visit-stats { padding: 14px; margin-block: 12px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.visit-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.visit-heading h2 { font-size: 19px; }
+.visit-heading input { min-height: 44px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: var(--white); }
+.visit-counts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.visit-counts div { padding: 10px; border-radius: 9px; background: var(--soft); }
+.visit-counts dt, .visit-help { color: var(--muted); font-size: 12px; }
+.visit-counts dd { margin: 0; color: var(--red); font-size: 23px; font-weight: 700; }
+.visit-help { margin-top: 8px; }
+.visit-stats table { white-space: nowrap; font-size: 12px; }

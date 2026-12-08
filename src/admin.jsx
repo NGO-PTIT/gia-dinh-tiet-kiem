@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { catalogUpdates, money } from './catalog.js';
+import VisitStats from './visit-stats.jsx';
 
 const fields = [
   ['name', 'Tên sản phẩm', 'text'], ['image', 'Đường dẫn ảnh', 'text'],
@@ -98,6 +99,7 @@ export default function Admin() {
       <label>Mật khẩu quản lý<input type="password" name="password" autoComplete="current-password" required /></label>
       <button className="primary" disabled={busy}>Đăng nhập</button>
     </form> : <>
+      <VisitStats auth={auth} />
       <form className="editor" key={edit?.id || 'new'} onSubmit={save}>
         <h2>{edit ? 'Sửa sản phẩm' : 'Thêm sản phẩm'}</h2>
         <div className="fields">
