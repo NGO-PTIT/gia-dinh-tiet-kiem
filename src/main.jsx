@@ -24,7 +24,7 @@ function Icon({ name, size = 20 }) {
 }
 
 function Brand() {
-  return <a href="/" className="brand"><span className="brand-icon"><Icon name="bag" /></span> Gia đình <strong>tiết kiệm</strong></a>;
+  return <a href="/" className="brand"><span className="brand-icon"><Icon name="bag" /></span> Ở đây <strong>rẻ nhất</strong></a>;
 }
 
 function Header({ initialQuery = '' }) {
@@ -34,7 +34,7 @@ function Header({ initialQuery = '' }) {
       <a href={catalogLink}>Sản phẩm</a>
       <a href={collectionPath(decor)} className="nav-trend"><Icon name="spark" size={16} /> Decor Tết 2027</a>
     </nav>
-    <form action="/#san-pham" className="search" role="search">
+    <form action="/" className="search" role="search">
       <Icon name="search" size={18} />
       <input type="search" name="q" defaultValue={initialQuery} aria-label="Tìm sản phẩm" placeholder="Bạn đang tìm món gì?" maxLength={100} />
       <button aria-label="Tìm kiếm"><Icon name="arrow" size={18} /></button>
@@ -50,35 +50,43 @@ function Product({ product }) {
       <div className="product-placeholder"><Icon name="bag" size={29} /><span>Xem ảnh trên Shopee</span></div>}
     <div className="product-body">
       <h3>{product.name}</h3>
-      <div className="price">{priceLabel(product)}</div>
+      <div className="price">{priceLabel(product).replaceAll(' ₫', '\u00a0₫')}</div>
       {product.sample ? <small>Giá minh họa</small> : null}
       {product.sold_count != null && <span className="product-sold">{soldLabel(product.sold_count, product.sold_period)}</span>}
-      <a className="buy" href={'/go/' + product.id} target="_blank" rel="noopener sponsored" aria-label={'Mua ngay: ' + product.name + ' trên Shopee (mở tab mới)'}>Mua ngay <Icon name="external" size={16} /></a>
+      <a className="buy" href={'/go/' + product.id} target="_blank" rel="noopener sponsored" aria-label={'Mua ngay: ' + product.name + ' trên Shopee (mở tab mới)'}>Mua ngay <Icon name="external" size={13} /></a>
     </div>
   </article>;
 }
 
 function Hero() {
   return <section className="hero">
-    <h1>Đồ chất lượng, <em>giá vừa tay</em></h1>
+    <h1><span>Đồ chất lượng,</span> <span>giá vừa tay</span></h1>
     <p>Mình tìm sẵn, bạn chọn ngay món cần</p>
   </section>;
 }
 
 function Shop({ data, slug }) {
   const params = new URLSearchParams(window.location.search);
-  const query = params.get('q') || '';
+  const query = (params.get('q') || '').trim();
   const [budget, setBudget] = useState(() => budgets.find(value => String(value) === params.get('budget')) || 0);
   const [category, setCategory] = useState(() => data.categories.includes(params.get('category')) ? params.get('category') : '');
   const [order, setOrder] = useState('');
   const collection = data.collections.find(item => item.slug === slug);
   const collectionName = collection?.name;
   useEffect(() => {
-    if (collectionName) document.title = collectionName;
+    if (collectionName) document.title = collectionName + ' · Ở đây rẻ nhất';
     if (window.location.hash === '#san-pham' || window.location.hash === '#bo-suu-tap') {
       document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
     }
   }, [collectionName]);
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (budget) url.searchParams.set('budget', budget);
+    else url.searchParams.delete('budget');
+    if (category) url.searchParams.set('category', category);
+    else url.searchParams.delete('category');
+    if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url);
+  }, [budget, category]);
   const products = filterProducts([...data.products].reverse(), { query, budget, category, order, collection: slug });
   const resultsLink = (slug ? collectionPath(slug) : '/') + '#san-pham';
   function clearFilters(event) {
@@ -93,7 +101,7 @@ function Shop({ data, slug }) {
   return <>
     {collection ? <div className="collection-head">
       <a href="/">← Trang chủ</a><h1>{collection.name}</h1>
-    </div> : <Hero />}
+    </div> : !query && <Hero />}
     <section className="browse" aria-label="Bộ lọc nhanh">
       <div className="browse-head">
         <h2><Icon name="tag" size={17} /> Theo ngân sách</h2>
@@ -118,7 +126,7 @@ function Shop({ data, slug }) {
       </div>}
       {!collection && (budget > 0 || category) && <a href="#san-pham" className="filter-result">Xem {products.length} sản phẩm phù hợp →</a>}
     </section>
-    {!collection && <section id="bo-suu-tap">
+    {!collection && !query && <section id="bo-suu-tap">
       <div className="section-heading"><div><h2>Bộ sưu tập</h2></div></div>
       <div className="collections">
         {data.collections.map(item => <a className="collection" href={collectionPath(item.slug)} key={item.slug} style={{ backgroundImage: 'linear-gradient(90deg,#24170ee6,#24170e66 60%,#24170e44),url(' + item.image + ')' }}>
@@ -181,10 +189,12 @@ function App() {
 
   return <>
     <Header initialQuery={query} />
-    <main className="wrap">{admin ? <Admin /> : error ? <p className="empty" role="alert">Chưa tải được danh mục. <a href="">Tải lại trang</a></p> :
-      data ? <Shop data={data} slug={path.split('/')[2] || ''} /> : <p className="empty" role="status">Đang tải sản phẩm…</p>}</main>
+    <main className="wrap">{admin ? <Admin /> : <>
+      {error && <p className="empty" role="alert">{data ? 'Chưa cập nhật được danh mục.' : 'Chưa tải được danh mục.'} <a href="">Tải lại trang</a></p>}
+      {data ? <Shop data={data} slug={path.split('/')[2] || ''} /> : !error && <p className="empty" role="status">Đang tải sản phẩm…</p>}
+    </>}</main>
     <footer><div className="wrap footer"><Brand />
-      <p>Giá tham khảo có thể thay đổi theo phân loại, ưu đãi và thời điểm.<br />Trang có thể nhận hoa hồng qua liên kết mua hàng.<br />Lượt truy cập được thống kê ẩn danh.</p>
+      <p>Cùng một món, mỗi cửa hàng có thể bán một giá. Bạn tìm tên món cần mua, mình cho bạn xem chỗ nào đang có giá thấp nhất trong các cửa hàng đã so. Vậy là bạn đỡ mất thời gian tìm và có thể mua được giá tốt hơn.</p>
       <a href="/admin">Quản lý sản phẩm</a>
     </div></footer>
   </>;

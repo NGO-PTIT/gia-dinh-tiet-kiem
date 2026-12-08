@@ -101,7 +101,7 @@ export default function Admin() {
       <button className="primary" disabled={busy}>Đăng nhập</button>
     </form> : <>
       <VisitStats auth={auth} />
-      <form className="editor" key={edit?.id || 'new'} onSubmit={save}>
+      <form id="product-editor" className="editor" key={edit?.id || 'new'} onSubmit={save}>
         <h2>{edit ? 'Sửa sản phẩm' : 'Thêm sản phẩm'}</h2>
         <div className="fields">
           {fields.map(([name, label, type]) => <label key={name}>{label}<input name={name} type={type} defaultValue={edit?.[name] ?? ''} required={!['image', 'note', 'price_max'].includes(name)} {...(type === 'number' ? { min: 1, max: 1000000000 } : { maxLength: 2048 })} /></label>)}
@@ -127,13 +127,13 @@ export default function Admin() {
           <label><input type="checkbox" name="sample" defaultChecked={Boolean(edit?.sample)} /> Giá minh họa</label>
         </div>
         <div className="flags"><button className="primary" disabled={busy}>Lưu sản phẩm</button>
-          {edit && <button className="chip" type="button" onClick={() => { setEdit(null); setMessage(''); }}>Thêm món mới</button>}</div>
+          {edit && <button className="chip" type="button" disabled={busy} onClick={() => { setEdit(null); setMessage(''); }}>Thêm món mới</button>}</div>
       </form>
       <h2>Sản phẩm và lượt bấm Shopee</h2>
       <div className="table"><table>
         <thead><tr><th>Sản phẩm</th><th>Giá</th><th>Đã bán</th><th>Lượt bấm</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
         <tbody>{data.products.map(product => <tr key={product.id}>
-          <td><button className="edit-button" type="button" disabled={busy} onClick={() => { setEdit(product); setMessage(''); window.scrollTo(0, 0); }}>{product.name}</button></td>
+          <td><button className="edit-button" type="button" disabled={busy} onClick={() => { setEdit(product); setMessage(''); document.getElementById('product-editor')?.scrollIntoView(); }}>{product.name}</button></td>
           <td>{priceLabel(product)}</td><td>{soldLabel(product.sold_count, product.sold_period) || '—'}</td><td>{product.clicks}</td><td>{product.visible ? 'Hiển thị' : 'Đã ẩn'}</td>
           <td><button className="delete-button" type="button" disabled={busy}
             aria-label={`Xóa ${product.name}`} onClick={() => removeProduct(product)}>Xóa</button></td>
