@@ -1,0 +1,100 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { createWorker } from './handler.js';
+
+const product = {
+  id: '1', name: 'Khăn lau', image: '', description: 'Dùng để lau bếp.',
+  note: 'Nội bộ', price: 5000, category: 'Nhà Cửa & Đời Sống',
+  collections: '["gia-dinh-tiet-kiem"]', link: 'https://shopee.vn/product/1/2',
+  clicks: '0', visible: 1, sample: 0,
+};
+const env = {
+  DATABASE_URL: 'postgresql://test:test@example.invalid/neondb',
+  ADMIN_PASSWORD: 'temporary-test-password',
+  ASSETS: { fetch: request => new Response(new URL(request.url).pathname) },
+};
+const authorization = 'Basic ' + Buffer.from('admin:' + env.ADMIN_PASSWORD).toString('base64');
+
+test('Worker phục vụ bộ sưu tập và giữ tham số trên link cũ mà không gọi database', async () => {
+  const worker = createWorker(() => assert.fail('asset routes do not touch Neon'));
+  const request = suffix => new Request('https://example.invalid' + suffix);
+  const page = await worker.fetch(request('/bo-suu-tap/gia-dinh-tiet-kiem'), env);
+  assert.equal(await page.text(), '/index.html');
+  const old = await worker.fetch(request('/bo-suu-tap/goc-bep-gon-duoi-100k?budget=9000'), env);
+  assert.equal(old.headers.get('Location'), '/bo-suu-tap/gia-dinh-tiet-kiem?budget=9000');
+  assert.equal((await worker.fetch(request('/bo-suu-tap/khong-ton-tai'), env)).status, 404);
+  assert.equal((await worker.fetch(request('/api/admin'), env)).status, 401);
+});
+
+test('Worker đọc danh mục, thêm, sửa, ẩn, xóa và chuyển sang Shopee', async () => {
+  const state = new Map([['1', { ...product }]]);
+  let seeded = 0;
+  const worker = createWorker(() => ({
+    async transaction(queries) {
+      assert.equal(queries.length, 5);
+      seeded++;
+    },
+    async query(query, params = []) {
+      if (!seeded) return [];
+      if (query.startsWith('SELECT * FROM')) {
+        return [...state.values()].filter(item => item.visible >= 0);
+      }
+      if (query.startsWith('SELECT id, name, image')) {
+        return [...state.values()].filter(item => item.visible === 1).map(({ note, link, ...item }) => item);
+      }
+      if (query.startsWith('UPDATE products SET clicks')) {
+        const item = state.get(params[0]);
+        if (item?.visible !== 1) return [];
+        item.clicks = String(Number(item.clicks) + 1);
+        return [{ link: item.link }];
+      }
+      if (query.startsWith('UPDATE products SET visible = -1')) {
+        const item = state.get(params[0]);
+        if (!item || item.visible < 0) return [];
+        item.visible = -1;
+        return [{ id: item.id }];
+      }
+      if (query.startsWith('UPDATE products SET name=') || query.startsWith('INSERT INTO products')) {
+        assert.match(query, /RETURNING \*/);
+        const [name, image, price, description, note, link, category, collections, visible, sample, id = '2'] = params;
+        if (params.length === 11 && !(state.get(id)?.visible >= 0)) return [];
+        const item = { id, name, image, price, description, note, link, category, collections, visible, sample, clicks: '0' };
+        state.set(id, item);
+        return [item];
+      }
+      assert.fail('unexpected query: ' + query);
+    },
+  }));
+  const get = (path, headers) => worker.fetch(new Request('https://example.invalid' + path, { headers }), env);
+  const { products } = await (await get('/api/catalog')).json();
+  assert.equal(products.length, 1);
+  assert.equal(products[0].note, undefined);
+  assert.equal(products[0].link, undefined);
+  assert.deepEqual(products[0].collections, ['gia-dinh-tiet-kiem']);
+
+  const { csrf } = await (await get('/api/admin', { Authorization: authorization })).json();
+  const post = body => worker.fetch(new Request('https://example.invalid/api/admin', {
+    method: 'POST', headers: { Authorization: authorization }, body: new URLSearchParams({ csrf, ...body }),
+  }), env);
+  const fields = { name: 'Giá treo mới', description: 'Dùng để treo đồ.', category: product.category,
+    link: 'https://s.shopee.vn/demo', price: '9000', visible: 'on' };
+  assert.equal((await post({ ...fields, csrf: 'bad' })).status, 403);
+  assert.equal((await post({ ...fields, link: 'https://shopee.vn.evil.invalid/item' })).status, 400);
+  const saved = await (await post(fields)).json();
+  assert.equal(saved.product.name, fields.name);
+  assert.equal(saved.product.id, '2');
+  const edit = await (await post({ ...fields, id: '2', price: '12000' })).json();
+  assert.equal(edit.product.price, 12000);
+  const redirect = await get('/go/2');
+  assert.equal(redirect.status, 302);
+  assert.equal(redirect.headers.get('Location'), fields.link);
+  assert.equal(state.get('2').clicks, '1');
+  const { visible, ...fieldsToHide } = fields;
+  assert.equal((await post({ ...fieldsToHide, id: '2' })).status, 200);
+  assert.equal((await get('/go/2')).status, 404);
+  assert.equal((await post({ action: 'delete', id: '2' })).status, 200);
+  assert.equal((await post({ ...fields, id: '2' })).status, 404);
+  const privateData = await (await get('/api/admin', { Authorization: authorization })).json();
+  assert.equal(privateData.products.length, 1);
+  assert.equal(seeded, 1);
+});

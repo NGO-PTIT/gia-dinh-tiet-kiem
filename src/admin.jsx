@@ -14,6 +14,13 @@ async function adminRequest(auth, body) {
   return data;
 }
 
+function notifyCatalog() {
+  if (typeof BroadcastChannel !== 'function') return;
+  const channel = new BroadcastChannel(catalogUpdates);
+  channel.postMessage('refresh');
+  channel.close();
+}
+
 export default function Admin() {
   const [auth, setAuth] = useState('');
   const [data, setData] = useState(null);
@@ -47,10 +54,14 @@ export default function Admin() {
     form.set('csrf', data.csrf);
     setBusy(true);
     try {
-      const { id } = await adminRequest(auth, form);
-      const next = await adminRequest(auth);
-      setEdit(next.products.find(product => product.id === id));
-      setData(next);
+      const { product } = await adminRequest(auth, form);
+      setData(current => ({
+        ...current,
+        products: edit ? current.products.map(item => item.id === product.id ? product : item)
+          : [...current.products, product],
+      }));
+      setEdit(product);
+      notifyCatalog();
       setError(false);
       setMessage('Đã lưu sản phẩm.');
     } catch (failure) {
@@ -67,11 +78,7 @@ export default function Admin() {
     try {
       const body = new URLSearchParams({ action: 'delete', id: product.id, csrf: data.csrf });
       await adminRequest(auth, body);
-      if (typeof BroadcastChannel === 'function') {
-        const channel = new BroadcastChannel(catalogUpdates);
-        channel.postMessage('refresh');
-        channel.close();
-      }
+      notifyCatalog();
       setData(current => ({ ...current, products: current.products.filter(item => item.id !== product.id) }));
       if (edit?.id === product.id) setEdit(null);
       setError(false);

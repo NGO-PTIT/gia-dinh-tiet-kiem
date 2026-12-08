@@ -3,13 +3,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "npm run build && npx --yes wrangler@4 dev",
     "build": "vite build",
-    "test": "node --test src/catalog.test.js"
+    "test": "node --test src/catalog.test.js worker/handler.test.js",
+    "deploy": "npm run build && npx --yes wrangler@4 deploy"
   },
   "dependencies": {
     "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "react-dom": "19.2.8",
+    "@neondatabase/serverless": "1.2.0"
   },
   "devDependencies": {
     "vite": "^8.4.1"
