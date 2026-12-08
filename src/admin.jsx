@@ -1,0 +1,119 @@
+import React, { useState } from 'react';
+import { catalogUpdates, money } from './catalog.js';
+
+const fields = [
+  ['name', 'Tên sản phẩm', 'text'], ['image', 'Đường dẫn ảnh', 'text'],
+  ['price', 'Giá tham khảo (₫)', 'number'], ['description', 'Công dụng', 'text'],
+  ['note', 'Ghi chú nội bộ', 'text'], ['link', 'Liên kết Shopee', 'url'],
+];
+
+async function adminRequest(auth, body) {
+  const response = await fetch('/api/admin', { headers: { Authorization: auth }, ...(body && { method: 'POST', body }) });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || 'Không thể hoàn tất thao tác.');
+  return data;
+}
+
+export default function Admin() {
+  const [auth, setAuth] = useState('');
+  const [data, setData] = useState(null);
+  const [edit, setEdit] = useState(null);
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState(false);
+  const [busy, setBusy] = useState(false);
+
+  async function login(event) {
+    event.preventDefault();
+    const password = new FormData(event.currentTarget).get('password');
+    const bytes = new TextEncoder().encode('admin:' + password);
+    const credentials = 'Basic ' + btoa(Array.from(bytes, byte => String.fromCharCode(byte)).join(''));
+    setBusy(true);
+    try {
+      setData(await adminRequest(credentials));
+      setAuth(credentials);
+      setMessage('');
+    } catch (failure) {
+      setError(true);
+      setMessage(failure.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function save(event) {
+    event.preventDefault();
+    const form = new URLSearchParams(new FormData(event.currentTarget));
+    form.set('id', edit?.id || '');
+    form.set('csrf', data.csrf);
+    setBusy(true);
+    try {
+      const { id } = await adminRequest(auth, form);
+      const next = await adminRequest(auth);
+      setEdit(next.products.find(product => product.id === id));
+      setData(next);
+      setError(false);
+      setMessage('Đã lưu sản phẩm.');
+    } catch (failure) {
+      setError(true);
+      setMessage(failure.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function removeProduct(product) {
+    if (!window.confirm(`Xóa “${product.name}” khỏi danh sách sản phẩm?`)) return;
+    setBusy(true);
+    try {
+      const body = new URLSearchParams({ action: 'delete', id: product.id, csrf: data.csrf });
+      await adminRequest(auth, body);
+      if (typeof BroadcastChannel === 'function') {
+        const channel = new BroadcastChannel(catalogUpdates);
+        channel.postMessage('refresh');
+        channel.close();
+      }
+      setData(current => ({ ...current, products: current.products.filter(item => item.id !== product.id) }));
+      if (edit?.id === product.id) setEdit(null);
+      setError(false);
+      setMessage(`Đã xóa “${product.name}”.`);
+    } catch (failure) {
+      setError(true);
+      setMessage(failure.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return <section className="admin">
+    <div className="section-heading"><h1>Quản lý sản phẩm</h1>{data && <button className="chip" disabled={busy} onClick={() => { setAuth(''); setData(null); setEdit(null); setMessage(''); }}>Đăng xuất</button>}</div>
+    {message && <p className={error ? 'notice error' : 'notice'} role={error ? 'alert' : 'status'}>{message}</p>}
+    {!data ? <form className="editor login" onSubmit={login}>
+      <label>Mật khẩu quản lý<input type="password" name="password" autoComplete="current-password" required /></label>
+      <button className="primary" disabled={busy}>Đăng nhập</button>
+    </form> : <>
+      <form className="editor" key={edit?.id || 'new'} onSubmit={save}>
+        <h2>{edit ? 'Sửa sản phẩm' : 'Thêm sản phẩm'}</h2>
+        <div className="fields">
+          {fields.map(([name, label, type]) => <label key={name}>{label}<input name={name} type={type} defaultValue={edit?.[name] ?? ''} required={name !== 'image' && name !== 'note'} {...(type === 'number' ? { min: 1, max: 1000000000 } : { maxLength: 2048 })} /></label>)}
+          <label>Danh mục<select name="category" defaultValue={edit?.category || data.categories[0]}>{data.categories.map(value => <option key={value}>{value}</option>)}</select></label>
+        </div>
+        <div className="flags">
+          <label><input type="checkbox" name="visible" defaultChecked={edit ? Boolean(edit.visible) : true} /> Hiển thị sản phẩm</label>
+          <label><input type="checkbox" name="sample" defaultChecked={Boolean(edit?.sample)} /> Giá minh họa</label>
+        </div>
+        <div className="flags"><button className="primary" disabled={busy}>Lưu sản phẩm</button>
+          {edit && <button className="chip" type="button" onClick={() => { setEdit(null); setMessage(''); }}>Thêm món mới</button>}</div>
+      </form>
+      <h2>Sản phẩm và lượt bấm Shopee</h2>
+      <div className="table"><table>
+        <thead><tr><th>Sản phẩm</th><th>Giá</th><th>Lượt bấm</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+        <tbody>{data.products.map(product => <tr key={product.id}>
+          <td><button className="edit-button" type="button" disabled={busy} onClick={() => { setEdit(product); setMessage(''); window.scrollTo(0, 0); }}>{product.name}</button></td>
+          <td>{money(product.price)}</td><td>{product.clicks}</td><td>{product.visible ? 'Hiển thị' : 'Đã ẩn'}</td>
+          <td><button className="delete-button" type="button" disabled={busy}
+            aria-label={`Xóa ${product.name}`} onClick={() => removeProduct(product)}>Xóa</button></td>
+        </tr>)}</tbody>
+      </table></div>
+    </>}
+  </section>;
+}
