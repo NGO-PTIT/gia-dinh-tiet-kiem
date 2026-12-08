@@ -5,7 +5,7 @@ import Admin from './admin.jsx';
 import { trackVisit } from './visits.js';
 import './style.css';
 
-const family = 'gia-dinh-tiet-kiem';
+const decor = 'decor-tet-2027';
 const categoryIcons = ['🍳', '🧹', '🧺', '🎧', '🫧', '🧳', '🐾', '👜', '👗', '👔', '🍵', '🧸', '💍', '🧧', '🧩', '🏕️', '🔌'];
 const categoryOrder = [8, 9, 0, 10, 4, 3, 11, 12, 13, 7, 16, 1, 2, 5, 6, 14, 15];
 const catalogLink = '/#san-pham';
@@ -32,7 +32,7 @@ function Header({ initialQuery = '' }) {
     <Brand />
     <nav aria-label="Điều hướng chính">
       <a href={catalogLink}>Sản phẩm</a>
-      <a href={collectionPath(family)} className="nav-trend"><Icon name="spark" size={16} /> Gia đình tiết kiệm</a>
+      <a href={collectionPath(decor)} className="nav-trend"><Icon name="spark" size={16} /> Decor Tết 2027</a>
     </nav>
     <form action="/#san-pham" className="search" role="search">
       <Icon name="search" size={18} />
@@ -54,7 +54,6 @@ function Product({ product }) {
       <div className="price">{money(product.price)}</div>
       <small>Giá tham khảo{product.sample ? ' · giá minh họa' : ''}</small>
       {product.sold_count != null && <span className="product-sold">{soldLabel(product.sold_count, product.sold_period)}</span>}
-      <p>{product.description}</p>
       <a className="buy" href={'/go/' + product.id} target="_blank" rel="noopener sponsored" aria-label={'Mua ngay: ' + product.name + ' trên Shopee (mở tab mới)'}>Mua ngay <Icon name="external" size={16} /></a>
     </div>
   </article>;
@@ -62,15 +61,8 @@ function Product({ product }) {
 
 function Hero() {
   return <section className="hero">
-    <div className="hero-copy">
-      <h1>Sắm Tết vui,<br /><em>vừa túi tiền.</em></h1>
-      <p>Tìm nhanh đồ gia dụng, đồ trang trí Tết và quà biếu theo ngân sách.</p>
-      <div className="hero-actions">
-        <a className="primary" href={catalogLink}>Xem sản phẩm <Icon name="arrow" size={18} /></a>
-        <a className="hero-link" href={collectionPath(family)}>Gia đình tiết kiệm <Icon name="external" size={17} /></a>
-      </div>
-    </div>
-    <img src="/static/tet.webp" alt="Đèn lồng đỏ, hộp quà và hoa đào ngày Tết" fetchPriority="high" />
+    <h1>Đồ chất lượng, <em>giá vừa tay</em></h1>
+    <p>Mình tìm sẵn, bạn chọn ngay món cần</p>
   </section>;
 }
 
@@ -101,7 +93,7 @@ function Shop({ data, slug }) {
 
   return <>
     {collection ? <div className="collection-head">
-      <a href="/">← Trang chủ</a><h1>{collection.name}</h1><p>{collection.subtitle}</p>
+      <a href="/">← Trang chủ</a><h1>{collection.name}</h1>
     </div> : <Hero />}
     <section className="browse" aria-label="Bộ lọc nhanh">
       <div className="browse-head">
@@ -130,8 +122,8 @@ function Shop({ data, slug }) {
     {!collection && <section id="bo-suu-tap">
       <div className="section-heading"><div><h2>Bộ sưu tập</h2></div></div>
       <div className="collections">
-        {data.collections.map(item => <a className="collection" href={collectionPath(item.slug)} key={item.slug} style={{ backgroundImage: 'linear-gradient(transparent,#471313ee),url(' + item.image + ')' }}>
-          <div><h3>{item.name}</h3><p>{item.subtitle}</p></div><span><Icon name="arrow" size={17} /></span>
+        {data.collections.map(item => <a className="collection" href={collectionPath(item.slug)} key={item.slug} style={{ backgroundImage: 'linear-gradient(90deg,#24170ee6,#24170e66 60%,#24170e44),url(' + item.image + ')' }}>
+          <h3>{item.name}</h3><span><Icon name="arrow" size={17} /></span>
         </a>)}
       </div>
     </section>}

@@ -23,7 +23,13 @@
       "slug": "gia-dinh-tiet-kiem",
       "name": "Gia đình tiết kiệm",
       "subtitle": "Đồ nhỏ hữu ích, giá vừa túi cho cả nhà",
-      "image": "/static/tet.webp"
+      "image": "/static/kitchen.webp"
+    },
+    {
+      "slug": "decor-tet-2027",
+      "name": "Decor Tết 2027",
+      "subtitle": "Đèn trang trí, hoa và đồ bày bàn đón Tết",
+      "image": "/static/decor.webp"
     }
   ],
   "legacyCollections": [
@@ -246,7 +252,7 @@
         "note": "Kiểm tra mẫu, kích thước và bố cục lịch âm trước khi đặt.",
         "link": "https://shopee.vn/product/1451947204/54352312940",
         "category": "Văn Phòng Phẩm",
-        "collections": "[\"gia-dinh-tiet-kiem\"]",
+        "collections": "[\"gia-dinh-tiet-kiem\",\"decor-tet-2027\"]",
         "visible": 1,
         "sample": 0,
         "sold_count": 760,
@@ -274,7 +280,7 @@
         "note": "Đo mặt bàn và đối chiếu kích thước, hình dáng trước khi chọn.",
         "link": "https://shopee.vn/product/994690420/55263957712",
         "category": "Nhà Cửa & Đời Sống",
-        "collections": "[\"gia-dinh-tiet-kiem\"]",
+        "collections": "[\"gia-dinh-tiet-kiem\",\"decor-tet-2027\"]",
         "visible": 1,
         "sample": 0,
         "sold_count": 4501,
@@ -316,7 +322,7 @@
         "note": "Kiểm tra chiều dài, số bóng và nguồn điện. Dùng theo hướng dẫn về vị trí lắp của nhà bán.",
         "link": "https://shopee.vn/product/1473015228/56851594454",
         "category": "Nhà Cửa & Đời Sống",
-        "collections": "[\"gia-dinh-tiet-kiem\"]",
+        "collections": "[\"gia-dinh-tiet-kiem\",\"decor-tet-2027\"]",
         "visible": 1,
         "sample": 0,
         "sold_count": 1730,
@@ -430,7 +436,7 @@
         "note": "Giá thấp nhất ghi nhận của listing. Xem số miếng và đường kính phù hợp miệng bình. Khoảng 7.400 lượt bán trong 30 ngày theo ShopeeAnalytics. Ghi nhận ngày 08/12/2026.",
         "link": "https://shopee.vn/product/1659714003/55521090133",
         "category": "Nhà Cửa & Đời Sống",
-        "collections": "[\"gia-dinh-tiet-kiem\"]",
+        "collections": "[\"gia-dinh-tiet-kiem\",\"decor-tet-2027\"]",
         "visible": 1,
         "sample": 0,
         "sold_count": 7400,

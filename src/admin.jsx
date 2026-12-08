@@ -112,6 +112,15 @@ export default function Admin() {
           </select></label>
           <label>Danh mục<select name="category" defaultValue={edit?.category || data.categories[0]}>{data.categories.map(value => <option key={value}>{value}</option>)}</select></label>
         </div>
+        <fieldset className="collection-choices">
+          <legend>Bộ sưu tập</legend>
+          <input type="hidden" name="collection_choices" value="1" />
+          <div className="flags">
+            {data.collections.map((item, index) => <label key={item.slug}>
+              <input type="checkbox" name="collections" value={item.slug} defaultChecked={edit ? edit.collections.includes(item.slug) : index === 0} /> {item.name}
+            </label>)}
+          </div>
+        </fieldset>
         <div className="flags">
           <label><input type="checkbox" name="visible" defaultChecked={edit ? Boolean(edit.visible) : true} /> Hiển thị sản phẩm</label>
           <label><input type="checkbox" name="sample" defaultChecked={Boolean(edit?.sample)} /> Giá minh họa</label>

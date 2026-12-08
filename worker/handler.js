@@ -4,6 +4,8 @@ import { recordVisit, visitDay, visitReport, visitTable } from './visits.js';
 
 const { categories, collections, legacyCollections } = catalog;
 const collectionSlug = collections[0].slug;
+const collectionSlugs = new Set(collections.map(item => item.slug));
+const decorSlug = 'decor-tet-2027';
 const maxBodyBytes = 24_000;
 const productId = /^[1-9][0-9]{0,17}$/;
 const shopeeHosts = ['shopee.vn', 'www.shopee.vn', 's.shopee.vn', 'shope.ee'];
@@ -14,8 +16,10 @@ const baseFields = [
 ];
 const fields = [...baseFields, ['sold_count', 'INTEGER'], ['sold_period', 'TEXT']];
 const salesPeriods = ['total', 'total_min', '30d'];
-const salesSnapshots = [catalog.products, ...Object.values(catalog.batches)].flat()
-  .map(({ name, link, sold_count, sold_period }) => ({ name, link, sold_count, sold_period }));
+const defaultProducts = [catalog.products, ...Object.values(catalog.batches)].flat();
+const decorPicks = defaultProducts.filter(product => JSON.parse(product.collections).includes(decorSlug))
+  .map(({ name, link }) => ({ name, link }));
+const salesSnapshots = defaultProducts.map(({ name, link, sold_count, sold_period }) => ({ name, link, sold_count, sold_period }));
 const columns = fields.map(([name]) => name);
 const placeholders = columns.map((_, index) => '$' + (index + 1));
 const seed = `INSERT INTO products (${columns.join(',')})
@@ -58,6 +62,16 @@ async function initialize(sql) {
     )
     UPDATE products p SET sold_count = matches.sold_count, sold_period = matches.sold_period
       FROM matches WHERE p.id = matches.id AND p.sold_count IS NULL`, [JSON.stringify(salesSnapshots)]),
+    sql.query(`WITH batch AS (
+      INSERT INTO catalog_seed_batches (name) VALUES ('decor-tet-2027-collection')
+      ON CONFLICT DO NOTHING RETURNING name
+    )
+    UPDATE products p SET collections = (p.collections::jsonb || jsonb_build_array($2::text))::text
+    FROM batch
+    WHERE p.visible IN (0, 1) AND NOT (p.collections::jsonb ? $2::text)
+      AND EXISTS (SELECT 1 FROM jsonb_to_recordset($1::jsonb) AS source(name TEXT, link TEXT)
+        WHERE split_part(p.link, '?', 1) = source.link OR p.name = source.name)`,
+    [JSON.stringify(decorPicks), decorSlug]),
   ]);
 }
 
@@ -118,21 +132,27 @@ async function saveProduct(request, sql, token) {
   const note = take('note');
   const link = take('link');
   const category = take('category');
+  const hasCollectionChoices = form.has('collection_choices');
+  const selectedCollections = hasCollectionChoices ? [...new Set(form.getAll('collections'))] : [collectionSlug];
   const soldText = take('sold_count');
   const soldCount = soldText === '' ? null : Number(soldText);
   const soldPeriod = take('sold_period') || 'total';
   if (!/^[0-9]+$/.test(priceText) || price < 1 || price > 1_000_000_000
       || (soldText && (!/^\d+$/.test(soldText) || soldCount > 1_000_000_000))
       || !salesPeriods.includes(soldPeriod)
+      || selectedCollections.some(slug => !collectionSlugs.has(slug))
       || !categories.includes(category) || ![name, description, link].every(value => value.length > 0 && value.length <= 2048)
       || note.length > 2048 || (image && (image.length > 2048 || !validUrl(image)))
       || !/^[\x21-\x7e]+$/.test(link) || !validUrl(link, true)) return invalidForm();
 
-  const values = [name, image, price, description, note, link, category, JSON.stringify([collectionSlug]),
+  const values = [name, image, price, description, note, link, category, JSON.stringify(selectedCollections),
     Number(form.has('visible')), Number(form.has('sample')), soldCount, soldPeriod];
-  const editValues = form.has('sold_count') ? values : values.slice(0, baseFields.length);
+  const editValues = form.has('sold_count') ? [...values] : values.slice(0, baseFields.length);
+  if (!hasCollectionChoices) editValues[columns.indexOf('collections')] = null;
   const [row] = id
-    ? await sql.query(`UPDATE products SET ${columns.slice(0, editValues.length).map((field, i) => field + '=' + placeholders[i]).join(',')}
+    ? await sql.query(`UPDATE products SET ${columns.slice(0, editValues.length).map((field, i) => field + '=' + (
+          field === 'collections' ? 'COALESCE(' + placeholders[i] + ', collections)' : placeholders[i]
+        )).join(',')}
         WHERE id = $${editValues.length + 1} AND visible IN (0, 1) RETURNING *`, [...editValues, id])
     : await sql.query(`INSERT INTO products (${columns.join(',')}) VALUES (${placeholders.join(',')}) RETURNING *`, values);
 
@@ -152,7 +172,7 @@ export function createWorker(connect) {
         if (legacyCollections.includes(slug)) {
           return new Response(null, { status: 302, headers: { Location: '/bo-suu-tap/' + collectionSlug + url.search } });
         }
-        if (slug !== collectionSlug) return error('Không tìm thấy bộ sưu tập.', 404);
+        if (!collectionSlugs.has(slug)) return error('Không tìm thấy bộ sưu tập.', 404);
       }
 
       const analytics = path === '/api/admin/visits';
@@ -163,8 +183,8 @@ export function createWorker(connect) {
       if (!admin && !catalogApi && !visit && !productId.test(redirectId)) {
         if (path.startsWith('/api/') || path.startsWith('/go/')) return error('Không tìm thấy trang.', 404);
         if (path.startsWith('/bo-suu-tap/')) {
-          const index = new URL('/index.html', url);
-          return env.ASSETS.fetch(new Request(index, request));
+          // /index.html is redirected by Cloudflare Assets; fetch its canonical URL internally.
+          return env.ASSETS.fetch(new Request(new URL('/', url), { method: request.method }));
         }
         return env.ASSETS.fetch(request);
       }

@@ -35,8 +35,23 @@ const authorization = 'Basic ' + Buffer.from('admin:' + env.ADMIN_PASSWORD).toSt
 test('Worker phục vụ bộ sưu tập và giữ tham số trên link cũ mà không gọi database', async () => {
   const worker = createWorker(() => assert.fail('asset routes do not touch Neon'));
   const request = suffix => new Request('https://example.invalid' + suffix);
-  const page = await worker.fetch(request('/bo-suu-tap/gia-dinh-tiet-kiem'), env);
-  assert.equal(await page.text(), '/index.html');
+  const assetEnv = {
+    ...env,
+    ASSETS: {
+      fetch(asset) {
+        const path = new URL(asset.url).pathname;
+        if (path === '/index.html') return new Response(null, { status: 307, headers: { Location: '/' } });
+        assert.equal(path, '/');
+        return new Response('<div id="root"></div>', { headers: { 'Content-Type': 'text/html' } });
+      },
+    },
+  };
+  for (const slug of ['gia-dinh-tiet-kiem', 'decor-tet-2027']) {
+    const page = await worker.fetch(request('/bo-suu-tap/' + slug + '?budget=9000'), assetEnv);
+    assert.equal(page.status, 200);
+    assert.equal(page.headers.get('Location'), null);
+    assert.match(await page.text(), /id="root"/);
+  }
   const old = await worker.fetch(request('/bo-suu-tap/goc-bep-gon-duoi-100k?budget=9000'), env);
   assert.equal(old.headers.get('Location'), '/bo-suu-tap/gia-dinh-tiet-kiem?budget=9000');
   assert.equal((await worker.fetch(request('/bo-suu-tap/khong-ton-tai'), env)).status, 404);
@@ -48,7 +63,7 @@ test('Worker đọc danh mục, thêm, sửa, ẩn, xóa và chuyển sang Shope
   let seeded = 0;
   const worker = createWorker(() => ({
     async transaction(queries) {
-      assert.equal(queries.length, 6 + Object.keys(catalog.batches).length);
+      assert.equal(queries.length, 7 + Object.keys(catalog.batches).length);
       seeded++;
     },
     async query(query, params = []) {
@@ -79,7 +94,7 @@ test('Worker đọc danh mục, thêm, sửa, ẩn, xóa và chuyển sang Shope
         if (updating && !(previous?.visible >= 0)) return [];
         const [name, image, price, description, note, link, category, collections, visible, sample, sold_count, sold_period] =
           updating ? params.slice(0, -1) : params;
-        const item = { id, name, image, price, description, note, link, category, collections, visible, sample, clicks: previous?.clicks || '0',
+        const item = { id, name, image, price, description, note, link, category, collections: collections ?? previous?.collections, visible, sample, clicks: previous?.clicks || '0',
           sold_count: sold_count === undefined ? previous?.sold_count : sold_count,
           sold_period: sold_period ?? previous?.sold_period };
         state.set(id, item);
@@ -110,11 +125,15 @@ test('Worker đọc danh mục, thêm, sửa, ẩn, xóa và chuyển sang Shope
   const saved = await (await post({ ...fields, sold_count: '1227', sold_period: '30d' })).json();
   assert.equal(saved.product.sold_count, 1227);
   assert.equal(saved.product.sold_period, '30d');
+  assert.equal((await post({ ...fields, id: '2', collection_choices: '1', collections: 'invalid' })).status, 400);
+  const selected = await (await post({ ...fields, id: '2', collection_choices: '1', collections: 'decor-tet-2027' })).json();
+  assert.deepEqual(selected.product.collections, ['decor-tet-2027']);
   assert.equal(saved.product.name, fields.name);
   assert.equal(saved.product.id, '2');
   const edit = await (await post({ ...fields, id: '2', price: '12000' })).json();
   assert.equal(edit.product.price, 12000);
   assert.equal(edit.product.sold_count, 1227);
+  assert.deepEqual(edit.product.collections, ['decor-tet-2027']);
   const clear = await (await post({ ...fields, id: '2', sold_count: '' })).json();
   assert.equal(clear.product.sold_count, null);
   const redirect = await get('/go/2');
