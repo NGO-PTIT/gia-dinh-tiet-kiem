@@ -107,10 +107,9 @@ nav { display: none; }
 .product img, .product-placeholder { display: block; width: 100%; aspect-ratio: 1; background: var(--soft); }
 .product img { object-fit: contain; }
 .product-placeholder { display: grid; place-content: center; justify-items: center; gap: 5px; color: var(--muted); font-size: 11px; }
-.product-body { display: flex; flex: 1; flex-direction: column; gap: 4px; min-width: 0; padding: 9px; }
-.product-category { color: var(--muted); font-size: 10px; font-weight: 600; }
-.product h3 { font-size: 13px; line-height: 1.35; letter-spacing: -.018em; overflow-wrap: anywhere; }
-.price { margin-top: 3px; color: var(--red); font-size: 17px; font-weight: 800; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.product-body { display: flex; flex: 1; flex-direction: column; gap: 6px; min-width: 0; padding: 9px; }
+.product h3 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 2.7em; font-size: 13px; line-height: 1.35; overflow-wrap: anywhere; }
+.price { margin-top: 3px; color: var(--red); font-size: 15px; font-weight: 800; line-height: 1.25; font-variant-numeric: tabular-nums; }
 .product small { color: var(--muted); font-size: 10px; }
 .buy { justify-content: space-between; margin-top: auto; padding-inline: 9px; }
 .empty { margin-block: 20px; padding: 16px; border-radius: var(--radius); background: var(--soft); }
@@ -139,7 +138,7 @@ th, td { padding: 9px; border-bottom: 1px solid var(--line); text-align: left; }
   .wrap { padding-inline: 16px; }
   .product-body { padding: 11px; }
   .product h3, .buy { font-size: 14px; }
-  .product-category, .product small { font-size: 11px; }
+  .product small { font-size: 11px; }
 }
 
 @media (min-width: 650px) {
@@ -180,7 +179,7 @@ th, td { padding: 9px; border-bottom: 1px solid var(--line); text-align: left; }
 .visit-help { margin-top: 8px; }
 .visit-stats table { white-space: nowrap; font-size: 12px; }
 
-.product-sold { align-self: flex-start; padding: 2px 5px; border-radius: 5px; background: var(--soft); color: var(--ink); font-size: 11px; font-weight: 600; }
+.product-sold { align-self: flex-start; color: var(--muted); font-size: 11px; font-weight: 600; }
 
 .collections { display: grid; gap: 8px; }
 .collection-choices { min-width: 0; margin: 0; padding: 6px 10px 10px; border: 1px solid var(--line); border-radius: 8px; }

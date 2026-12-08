@@ -3,6 +3,11 @@ export const budgets = [9000, 19000, 39000, 99000, 199000];
 const currency = new Intl.NumberFormat('vi-VN');
 export const money = value => currency.format(value).replace(/\s/g, '.') + ' ₫';
 
+export function priceLabel({ price, price_max }) {
+  const minimum = money(price);
+  return price_max > price ? minimum + ' – ' + money(price_max) : minimum;
+}
+
 export function soldLabel(count, period) {
   if (count == null) return '';
   const amount = currency.format(count);

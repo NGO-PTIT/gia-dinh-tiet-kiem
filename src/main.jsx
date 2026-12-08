@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { budgets, catalogUpdates, filterProducts, money, soldLabel } from './catalog.js';
+import { budgets, catalogUpdates, filterProducts, priceLabel, soldLabel } from './catalog.js';
 import Admin from './admin.jsx';
 import { trackVisit } from './visits.js';
 import './style.css';
@@ -49,10 +49,9 @@ function Product({ product }) {
       loading="lazy" onError={() => setFailedImage(product.image)} /> :
       <div className="product-placeholder"><Icon name="bag" size={29} /><span>Xem ảnh trên Shopee</span></div>}
     <div className="product-body">
-      <span className="product-category">{product.category}</span>
       <h3>{product.name}</h3>
-      <div className="price">{money(product.price)}</div>
-      <small>Giá tham khảo{product.sample ? ' · giá minh họa' : ''}</small>
+      <div className="price">{priceLabel(product)}</div>
+      {product.sample ? <small>Giá minh họa</small> : null}
       {product.sold_count != null && <span className="product-sold">{soldLabel(product.sold_count, product.sold_period)}</span>}
       <a className="buy" href={'/go/' + product.id} target="_blank" rel="noopener sponsored" aria-label={'Mua ngay: ' + product.name + ' trên Shopee (mở tab mới)'}>Mua ngay <Icon name="external" size={16} /></a>
     </div>
@@ -185,7 +184,7 @@ function App() {
     <main className="wrap">{admin ? <Admin /> : error ? <p className="empty" role="alert">Chưa tải được danh mục. <a href="">Tải lại trang</a></p> :
       data ? <Shop data={data} slug={path.split('/')[2] || ''} /> : <p className="empty" role="status">Đang tải sản phẩm…</p>}</main>
     <footer><div className="wrap footer"><Brand />
-      <p>Giá có thể thay đổi theo phân loại, ưu đãi và thời điểm.<br />Trang có thể nhận hoa hồng qua liên kết mua hàng.<br />Lượt truy cập được thống kê ẩn danh.</p>
+      <p>Giá tham khảo có thể thay đổi theo phân loại, ưu đãi và thời điểm.<br />Trang có thể nhận hoa hồng qua liên kết mua hàng.<br />Lượt truy cập được thống kê ẩn danh.</p>
       <a href="/admin">Quản lý sản phẩm</a>
     </div></footer>
   </>;

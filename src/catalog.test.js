@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { budgets, filterProducts, soldLabel } from './catalog.js';
+import { budgets, filterProducts, priceLabel, soldLabel } from './catalog.js';
 
 const products = [
   { id: 1, name: 'Đầu vòi xoay', category: 'Đồ bếp', price: 39000, collections: ['bep'] },
@@ -27,4 +27,10 @@ test('lượt đã bán phân biệt tổng, mốc tối thiểu và ước tín
   assert.equal(soldLabel(0, 'total'), 'Đã bán 0');
   assert.equal(soldLabel(50000, 'total_min'), 'Đã bán 50.000+');
   assert.equal(soldLabel(1227, '30d'), 'Đã bán ≈1.227 · 30 ngày');
+});
+
+test('hiển thị khoảng giá hoặc một giá khi chưa có giá cao nhất', () => {
+  assert.equal(priceLabel({ price: 5000, price_max: 7000 }), '5.000 ₫ – 7.000 ₫');
+  assert.equal(priceLabel({ price: 5000, price_max: null }), '5.000 ₫');
+  assert.equal(priceLabel({ price: 5000, price_max: 5000 }), '5.000 ₫');
 });

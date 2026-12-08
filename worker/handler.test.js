@@ -63,7 +63,7 @@ test('Worker đọc danh mục, thêm, sửa, ẩn, xóa và chuyển sang Shope
   let seeded = 0;
   const worker = createWorker(() => ({
     async transaction(queries) {
-      assert.equal(queries.length, 7 + Object.keys(catalog.batches).length);
+      assert.equal(queries.length, 8 + Object.keys(catalog.batches).length);
       seeded++;
     },
     async query(query, params = []) {
@@ -92,11 +92,12 @@ test('Worker đọc danh mục, thêm, sửa, ẩn, xóa và chuyển sang Shope
         const id = updating ? params.at(-1) : '2';
         const previous = state.get(id);
         if (updating && !(previous?.visible >= 0)) return [];
-        const [name, image, price, description, note, link, category, collections, visible, sample, sold_count, sold_period] =
+        const [name, image, price, description, note, link, category, collections, visible, sample, sold_count, sold_period, price_max] =
           updating ? params.slice(0, -1) : params;
         const item = { id, name, image, price, description, note, link, category, collections: collections ?? previous?.collections, visible, sample, clicks: previous?.clicks || '0',
-          sold_count: sold_count === undefined ? previous?.sold_count : sold_count,
-          sold_period: sold_period ?? previous?.sold_period };
+          sold_count: sold_period == null ? previous?.sold_count : sold_count,
+          sold_period: sold_period ?? previous?.sold_period,
+          price_max: query.includes('price_max=CASE') && previous?.price_max >= price ? previous.price_max : price_max };
         state.set(id, item);
         return [item];
       }
@@ -122,8 +123,12 @@ test('Worker đọc danh mục, thêm, sửa, ẩn, xóa và chuyển sang Shope
   assert.equal((await post({ ...fields, link: 'https://shopee.vn.evil.invalid/item' })).status, 400);
   assert.equal((await post({ ...fields, sold_count: '-2' })).status, 400);
   assert.equal((await post({ ...fields, sold_count: '5', sold_period: 'invalid' })).status, 400);
-  const saved = await (await post({ ...fields, sold_count: '1227', sold_period: '30d' })).json();
+  assert.equal((await post({ ...fields, price_max: '8000' })).status, 400);
+  assert.equal((await post({ ...fields, price_max: '9500.5' })).status, 400);
+  const saved = await (await post({ ...fields, price_max: '15000', sold_count: '1227', sold_period: '30d' })).json();
   assert.equal(saved.product.sold_count, 1227);
+  assert.equal(saved.product.price_max, 15000);
+  assert.equal((await (await get('/api/catalog')).json()).products.find(item => item.id === '2').price_max, 15000);
   assert.equal(saved.product.sold_period, '30d');
   assert.equal((await post({ ...fields, id: '2', collection_choices: '1', collections: 'invalid' })).status, 400);
   const selected = await (await post({ ...fields, id: '2', collection_choices: '1', collections: 'decor-tet-2027' })).json();
@@ -132,10 +137,12 @@ test('Worker đọc danh mục, thêm, sửa, ẩn, xóa và chuyển sang Shope
   assert.equal(saved.product.id, '2');
   const edit = await (await post({ ...fields, id: '2', price: '12000' })).json();
   assert.equal(edit.product.price, 12000);
+  assert.equal(edit.product.price_max, 15000);
   assert.equal(edit.product.sold_count, 1227);
   assert.deepEqual(edit.product.collections, ['decor-tet-2027']);
-  const clear = await (await post({ ...fields, id: '2', sold_count: '' })).json();
+  const clear = await (await post({ ...fields, id: '2', sold_count: '', price_max: '' })).json();
   assert.equal(clear.product.sold_count, null);
+  assert.equal(clear.product.price_max, null);
   const redirect = await get('/go/2');
   assert.equal(redirect.status, 302);
   assert.equal(redirect.headers.get('Location'), fields.link);

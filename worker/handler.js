@@ -14,18 +14,19 @@ const baseFields = [
   ['note', 'TEXT'], ['link', 'TEXT'], ['category', 'TEXT'], ['collections', 'TEXT'],
   ['visible', 'INTEGER'], ['sample', 'INTEGER'],
 ];
-const fields = [...baseFields, ['sold_count', 'INTEGER'], ['sold_period', 'TEXT']];
+const fields = [...baseFields, ['sold_count', 'INTEGER'], ['sold_period', 'TEXT'], ['price_max', 'INTEGER']];
 const salesPeriods = ['total', 'total_min', '30d'];
 const defaultProducts = [catalog.products, ...Object.values(catalog.batches)].flat();
 const decorPicks = defaultProducts.filter(product => JSON.parse(product.collections).includes(decorSlug))
   .map(({ name, link }) => ({ name, link }));
 const salesSnapshots = defaultProducts.map(({ name, link, sold_count, sold_period }) => ({ name, link, sold_count, sold_period }));
+const priceRanges = defaultProducts.filter(product => product.price_max != null);
 const columns = fields.map(([name]) => name);
 const placeholders = columns.map((_, index) => '$' + (index + 1));
 const seed = `INSERT INTO products (${columns.join(',')})
   SELECT ${columns.map(name => 'seed.' + name).join(',')}
   FROM jsonb_to_recordset($1::jsonb) AS seed(${fields.map(field => field.join(' ')).join(',')})`;
-const publicFields = 'id, name, image, price, description, category, collections, sample, sold_count, sold_period';
+const publicFields = 'id, name, image, price, description, category, collections, sample, sold_count, sold_period, price_max';
 const noStore = { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
 
 async function initialize(sql) {
@@ -37,7 +38,7 @@ async function initialize(sql) {
       clicks BIGINT NOT NULL DEFAULT 0
     )`),
     sql.query(`ALTER TABLE products ADD COLUMN IF NOT EXISTS sold_count INTEGER,
-      ADD COLUMN IF NOT EXISTS sold_period TEXT NOT NULL DEFAULT 'total'`),
+      ADD COLUMN IF NOT EXISTS sold_period TEXT NOT NULL DEFAULT 'total', ADD COLUMN IF NOT EXISTS price_max INTEGER`),
     sql.query('CREATE TABLE IF NOT EXISTS catalog_seed_batches (name TEXT PRIMARY KEY)'),
     sql.query(seed + ' WHERE NOT EXISTS (SELECT 1 FROM products)', [JSON.stringify(catalog.products)]),
     ...Object.entries(catalog.batches).map(([name, products]) => sql.query(`WITH batch AS (
@@ -62,6 +63,14 @@ async function initialize(sql) {
     )
     UPDATE products p SET sold_count = matches.sold_count, sold_period = matches.sold_period
       FROM matches WHERE p.id = matches.id AND p.sold_count IS NULL`, [JSON.stringify(salesSnapshots)]),
+    sql.query(`WITH batch AS (
+      INSERT INTO catalog_seed_batches (name) VALUES ('shopee-price-ranges-2026-12')
+      ON CONFLICT DO NOTHING RETURNING name
+    )
+    UPDATE products p SET price_max = source.price_max
+    FROM batch CROSS JOIN jsonb_to_recordset($1::jsonb) AS source(link TEXT, price INTEGER, price_max INTEGER)
+    WHERE split_part(p.link, '?', 1) = source.link AND p.price = source.price
+      AND p.price_max IS NULL AND p.visible IN (0, 1)`, [JSON.stringify(priceRanges)]),
     sql.query(`WITH batch AS (
       INSERT INTO catalog_seed_batches (name) VALUES ('decor-tet-2027-collection')
       ON CONFLICT DO NOTHING RETURNING name
@@ -128,6 +137,8 @@ async function saveProduct(request, sql, token) {
   const image = take('image');
   const priceText = take('price');
   const price = Number(priceText);
+  const maxText = take('price_max');
+  const priceMax = maxText === '' ? null : Number(maxText);
   const description = take('description');
   const note = take('note');
   const link = take('link');
@@ -138,6 +149,7 @@ async function saveProduct(request, sql, token) {
   const soldCount = soldText === '' ? null : Number(soldText);
   const soldPeriod = take('sold_period') || 'total';
   if (!/^[0-9]+$/.test(priceText) || price < 1 || price > 1_000_000_000
+      || (maxText && (!/^\d+$/.test(maxText) || priceMax < price || priceMax > 1_000_000_000))
       || (soldText && (!/^\d+$/.test(soldText) || soldCount > 1_000_000_000))
       || !salesPeriods.includes(soldPeriod)
       || selectedCollections.some(slug => !collectionSlugs.has(slug))
@@ -146,13 +158,19 @@ async function saveProduct(request, sql, token) {
       || !/^[\x21-\x7e]+$/.test(link) || !validUrl(link, true)) return invalidForm();
 
   const values = [name, image, price, description, note, link, category, JSON.stringify(selectedCollections),
-    Number(form.has('visible')), Number(form.has('sample')), soldCount, soldPeriod];
-  const editValues = form.has('sold_count') ? [...values] : values.slice(0, baseFields.length);
+    Number(form.has('visible')), Number(form.has('sample')), soldCount, soldPeriod, priceMax];
+  const editValues = [...values];
   if (!hasCollectionChoices) editValues[columns.indexOf('collections')] = null;
+  if (!form.has('sold_count')) editValues[columns.indexOf('sold_period')] = null;
+  const updateExpressions = {
+    collections: 'COALESCE($8, collections)',
+    sold_count: 'CASE WHEN $12::text IS NULL THEN sold_count ELSE $11 END',
+    sold_period: 'COALESCE($12, sold_period)',
+    price_max: form.has('price_max') ? '$13' : 'CASE WHEN price_max >= $3 THEN price_max ELSE $13 END',
+  };
   const [row] = id
-    ? await sql.query(`UPDATE products SET ${columns.slice(0, editValues.length).map((field, i) => field + '=' + (
-          field === 'collections' ? 'COALESCE(' + placeholders[i] + ', collections)' : placeholders[i]
-        )).join(',')}
+    ? await sql.query(`UPDATE products SET ${columns.map((field, i) =>
+          field + '=' + (updateExpressions[field] || placeholders[i])).join(',')}
         WHERE id = $${editValues.length + 1} AND visible IN (0, 1) RETURNING *`, [...editValues, id])
     : await sql.query(`INSERT INTO products (${columns.join(',')}) VALUES (${placeholders.join(',')}) RETURNING *`, values);
 
