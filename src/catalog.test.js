@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { budgets, filterProducts } from './catalog.js';
+import { budgets, filterProducts, soldLabel } from './catalog.js';
 
 const products = [
   { id: 1, name: 'Đầu vòi xoay', category: 'Đồ bếp', price: 39000, collections: ['bep'] },
@@ -20,4 +20,11 @@ test('bộ lọc có đúng năm mốc và loại trừ giá bằng mốc', () =
     const picks = [budget - 1, budget, budget + 1].map(price => ({ ...products[0], price }));
     assert.deepEqual(filterProducts(picks, { budget }).map(product => product.price), [budget - 1]);
   }
+});
+
+test('lượt đã bán phân biệt tổng, mốc tối thiểu và ước tính 30 ngày', () => {
+  assert.equal(soldLabel(null, 'total'), '');
+  assert.equal(soldLabel(0, 'total'), 'Đã bán 0');
+  assert.equal(soldLabel(50000, 'total_min'), 'Đã bán 50.000+');
+  assert.equal(soldLabel(1227, '30d'), 'Đã bán ≈1.227 · 30 ngày');
 });

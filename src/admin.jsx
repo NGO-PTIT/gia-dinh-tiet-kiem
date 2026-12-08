@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { catalogUpdates, money } from './catalog.js';
+import { catalogUpdates, money, soldLabel } from './catalog.js';
 import VisitStats from './visit-stats.jsx';
 
 const fields = [
@@ -104,6 +104,12 @@ export default function Admin() {
         <h2>{edit ? 'Sửa sản phẩm' : 'Thêm sản phẩm'}</h2>
         <div className="fields">
           {fields.map(([name, label, type]) => <label key={name}>{label}<input name={name} type={type} defaultValue={edit?.[name] ?? ''} required={name !== 'image' && name !== 'note'} {...(type === 'number' ? { min: 1, max: 1000000000 } : { maxLength: 2048 })} /></label>)}
+          <label>Lượt đã bán<input type="number" name="sold_count" min="0" max="1000000000" step="1" defaultValue={edit?.sold_count ?? ''} placeholder="Để trống nếu chưa có số liệu" /></label>
+          <label>Phạm vi lượt bán<select name="sold_period" defaultValue={edit?.sold_period || 'total'}>
+            <option value="total">Tổng lượt bán</option>
+            <option value="total_min">Tổng lượt bán có dấu +</option>
+            <option value="30d">Ước tính trong 30 ngày</option>
+          </select></label>
           <label>Danh mục<select name="category" defaultValue={edit?.category || data.categories[0]}>{data.categories.map(value => <option key={value}>{value}</option>)}</select></label>
         </div>
         <div className="flags">
@@ -115,10 +121,10 @@ export default function Admin() {
       </form>
       <h2>Sản phẩm và lượt bấm Shopee</h2>
       <div className="table"><table>
-        <thead><tr><th>Sản phẩm</th><th>Giá</th><th>Lượt bấm</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+        <thead><tr><th>Sản phẩm</th><th>Giá</th><th>Đã bán</th><th>Lượt bấm</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
         <tbody>{data.products.map(product => <tr key={product.id}>
           <td><button className="edit-button" type="button" disabled={busy} onClick={() => { setEdit(product); setMessage(''); window.scrollTo(0, 0); }}>{product.name}</button></td>
-          <td>{money(product.price)}</td><td>{product.clicks}</td><td>{product.visible ? 'Hiển thị' : 'Đã ẩn'}</td>
+          <td>{money(product.price)}</td><td>{soldLabel(product.sold_count, product.sold_period) || '—'}</td><td>{product.clicks}</td><td>{product.visible ? 'Hiển thị' : 'Đã ẩn'}</td>
           <td><button className="delete-button" type="button" disabled={busy}
             aria-label={`Xóa ${product.name}`} onClick={() => removeProduct(product)}>Xóa</button></td>
         </tr>)}</tbody>

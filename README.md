@@ -1,4 +1,4 @@
-# Đồ Hay Mỗi Ngày
+# Gia đình tiết kiệm
 
 Giao diện React, API danh mục, trang quản lý và đường dẫn mua hàng chạy trên cùng một Cloudflare Worker. Neon Postgres lưu sản phẩm và lượt bấm.
 
@@ -24,7 +24,7 @@ npm run deploy -- --secrets-file .dev.vars
 
 Wrangler sẽ in địa chỉ `workers.dev`. Kiểm tra trang chủ, `/bo-suu-tap/gia-dinh-tiet-kiem` và `/admin`. Đăng nhập trang quản lý bằng mật khẩu đã đặt.
 
-Dùng cùng cơ sở dữ liệu Neon để giữ sản phẩm, liên kết tiếp thị và lượt bấm đã lưu. Worker dùng lại bảng `products` và bảng đánh dấu đợt bổ sung sản phẩm hiện có. Nếu database trống, lần gọi API đầu tiên tạo bảng và thêm 23 món mặc định.
+Dùng cùng cơ sở dữ liệu Neon để giữ sản phẩm, liên kết tiếp thị và lượt bấm đã lưu. Worker dùng lại bảng `products` và bảng đánh dấu đợt bổ sung sản phẩm hiện có. Nếu database trống, lần gọi API đầu tiên tạo bảng và thêm 33 món mặc định. Các đợt sản phẩm mới chỉ được nhập một lần khi API danh mục chạy sau deploy.
 
 ## Chạy thử
 
@@ -37,3 +37,5 @@ Chạy `npm test` để kiểm tra bộ lọc và các route của Worker bằng
 Mở `/admin` và chọn ngày trong mục **Lượt truy cập**. Worker tự tạo bảng `daily_visits` khi khởi tạo. Mỗi trình duyệt dùng một mã ngẫu nhiên theo ngày, tính theo giờ Việt Nam. Mở nhiều trang trong ngày tăng lượt xem, còn số trình duyệt riêng chỉ tăng một lần. Báo cáo phân nhóm theo quốc gia Cloudflare ghi nhận, loại thiết bị và nguồn đầu tiên trong ngày. Có thể thêm `utm_source=facebook` vào link chia sẻ để gắn nguồn Facebook.
 
 Số liệu bắt đầu từ khi deploy tính năng và phụ thuộc vào JavaScript cùng khả năng lưu mã trong trình duyệt. Bảng thống kê lưu thông tin ẩn danh, không lưu tên, email hoặc địa chỉ IP.
+
+Chỉ số **Đã bán** trên thẻ là số liệu cố định được lưu trong `products.sold_count` và `products.sold_period`. Chỉnh hai mục này trong `/admin`, hoặc để trống số lượt để ẩn chỉ số. Dữ liệu khởi tạo lấy từ số ghi nhận trên Shopee và ShopeeAnalytics tháng 12/2026. Nhãn **30 ngày** chỉ kỳ thống kê tại thời điểm ghi nhận.

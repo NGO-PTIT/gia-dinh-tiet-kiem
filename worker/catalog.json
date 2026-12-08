@@ -49,7 +49,9 @@
       "category": "Giặt Giũ & Chăm Sóc Nhà Cửa",
       "collections": "[\"gia-dinh-tiet-kiem\"]",
       "visible": 1,
-      "sample": 0
+      "sample": 0,
+      "sold_count": 11177,
+      "sold_period": "30d"
     },
     {
       "name": "Khăn giấy Pio TopGia",
@@ -61,7 +63,9 @@
       "category": "Giặt Giũ & Chăm Sóc Nhà Cửa",
       "collections": "[\"gia-dinh-tiet-kiem\"]",
       "visible": 1,
-      "sample": 0
+      "sample": 0,
+      "sold_count": 19326,
+      "sold_period": "30d"
     },
     {
       "name": "Cuộn 20 khăn lau bếp EcoLife",
@@ -73,7 +77,9 @@
       "category": "Giặt Giũ & Chăm Sóc Nhà Cửa",
       "collections": "[\"gia-dinh-tiet-kiem\"]",
       "visible": 1,
-      "sample": 0
+      "sample": 0,
+      "sold_count": 2170,
+      "sold_period": "30d"
     },
     {
       "name": "Hộp bơm nước rửa chén Diệu Linh",
@@ -85,7 +91,9 @@
       "category": "Nhà Cửa & Đời Sống",
       "collections": "[\"gia-dinh-tiet-kiem\"]",
       "visible": 1,
-      "sample": 0
+      "sample": 0,
+      "sold_count": 2106,
+      "sold_period": "30d"
     },
     {
       "name": "Bao lì xì Tết Aha24h",
@@ -97,7 +105,9 @@
       "category": "Văn Phòng Phẩm",
       "collections": "[\"gia-dinh-tiet-kiem\"]",
       "visible": 1,
-      "sample": 0
+      "sample": 0,
+      "sold_count": 1018,
+      "sold_period": "30d"
     },
     {
       "name": "Combo 100 túi lọc rác bồn rửa HOMERUNS",
@@ -109,7 +119,9 @@
       "category": "Nhà Cửa & Đời Sống",
       "collections": "[\"gia-dinh-tiet-kiem\"]",
       "visible": 1,
-      "sample": 0
+      "sample": 0,
+      "sold_count": 3611,
+      "sold_period": "30d"
     },
     {
       "name": "Túi vải đựng quà BAG U 45 cm",
@@ -121,7 +133,9 @@
       "category": "Túi Ví",
       "collections": "[\"gia-dinh-tiet-kiem\"]",
       "visible": 1,
-      "sample": 0
+      "sample": 0,
+      "sold_count": 1055,
+      "sold_period": "30d"
     },
     {
       "name": "Khăn microfiber đa năng",
@@ -133,7 +147,9 @@
       "category": "Giặt Giũ & Chăm Sóc Nhà Cửa",
       "collections": "[\"gia-dinh-tiet-kiem\"]",
       "visible": 1,
-      "sample": 0
+      "sample": 0,
+      "sold_count": 50000,
+      "sold_period": "total_min"
     },
     {
       "name": "Khăn lau bếp sợi san hô AIODIY",
@@ -145,7 +161,9 @@
       "category": "Giặt Giũ & Chăm Sóc Nhà Cửa",
       "collections": "[\"gia-dinh-tiet-kiem\"]",
       "visible": 1,
-      "sample": 0
+      "sample": 0,
+      "sold_count": 422,
+      "sold_period": "30d"
     },
     {
       "name": "Khăn lau kính SUNNY",
@@ -157,165 +175,337 @@
       "category": "Phụ Kiện & Trang Sức",
       "collections": "[\"gia-dinh-tiet-kiem\"]",
       "visible": 1,
-      "sample": 0
+      "sample": 0,
+      "sold_count": 50000,
+      "sold_period": "total_min"
     }
   ],
-  "bestsellerProducts": [
-    {
-      "name": "Hộp đựng bàn chải treo tường Figure Haven",
-      "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mtn7ngo5ni1168",
-      "price": 126000,
-      "description": "Gom bàn chải và tuýp kem cạnh lavabo.",
-      "note": "Giá ghi nhận sau voucher. Kiểm tra kích thước, nắp và cách gắn tường.",
-      "link": "https://shopee.vn/product/1587559755/44816579315",
-      "category": "Đồ Dùng & Sắp Xếp",
-      "collections": "[\"gia-dinh-tiet-kiem\"]",
-      "visible": 1,
-      "sample": 0
-    },
-    {
-      "name": "Túi treo đựng đồ 5 ngăn Hrold",
-      "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mnmhlacg658ob2",
-      "price": 85000,
-      "description": "Tận dụng mặt sau cửa để cất khăn, tất và đồ nhỏ.",
-      "note": "Kiểm tra độ dày cửa và phân loại có kèm móc treo.",
-      "link": "https://shopee.vn/product/1739552382/57959663493",
-      "category": "Đồ Dùng & Sắp Xếp",
-      "collections": "[\"gia-dinh-tiet-kiem\"]",
-      "visible": 1,
-      "sample": 0
-    },
-    {
-      "name": "Cây lau kẹp xoay 360° TopGia",
-      "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-muedsfhpzshs61",
-      "price": 79000,
-      "description": "Kẹp khăn để lau sàn và các góc dưới bàn.",
-      "note": "Kiểm tra phân loại có cả thân cây lau và khăn.",
-      "link": "https://shopee.vn/product/550942423/47767854569",
-      "category": "Giặt Giũ & Chăm Sóc Nhà Cửa",
-      "collections": "[\"gia-dinh-tiet-kiem\"]",
-      "visible": 1,
-      "sample": 0
-    },
-    {
-      "name": "Lô túi rác Inochi có quai 4 cuộn",
-      "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mpk1r9zsymtcb0",
-      "price": 75530,
-      "description": "Thay túi rác cho nhiều thùng trong nhà.",
-      "note": "Xem kích thước túi và chọn phân loại đủ bốn cuộn.",
-      "link": "https://shopee.vn/product/634792583/28724320465",
-      "category": "Giặt Giũ & Chăm Sóc Nhà Cửa",
-      "collections": "[\"gia-dinh-tiet-kiem\"]",
-      "visible": 1,
-      "sample": 0
-    },
-    {
-      "name": "Lịch để bàn 2027 M.Y Calendar",
-      "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mu4nnm1f6qrlf5",
-      "price": 72000,
-      "description": "Xem lịch âm và ghi chú ngày giỗ, lịch nghỉ hoặc việc gia đình.",
-      "note": "Kiểm tra mẫu, kích thước và bố cục lịch âm trước khi đặt.",
-      "link": "https://shopee.vn/product/1451947204/54352312940",
-      "category": "Văn Phòng Phẩm",
-      "collections": "[\"gia-dinh-tiet-kiem\"]",
-      "visible": 1,
-      "sample": 0
-    },
-    {
-      "name": "Kệ hẹp di động CozyHome 3 tầng",
-      "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mumui2ofg8w972",
-      "price": 66640,
-      "description": "Tận dụng khe hẹp cạnh tủ để xếp đồ nhỏ.",
-      "note": "Đo chiều rộng khe. Chọn đúng bản ba tầng và kiểm tra bánh xe đi kèm.",
-      "link": "https://shopee.vn/product/743540116/19376968953",
-      "category": "Đồ Dùng & Sắp Xếp",
-      "collections": "[\"gia-dinh-tiet-kiem\"]",
-      "visible": 1,
-      "sample": 0
-    },
-    {
-      "name": "Khăn trải bàn PVC bo chun Bao Nón Lá",
-      "image": "https://down-vn.img.susercontent.com/file/vn-11134201-81ztc-msr28qnbcao470",
-      "price": 55000,
-      "description": "Che mặt bàn khi ăn uống và dễ lau dọn sau bữa.",
-      "note": "Đo mặt bàn và đối chiếu kích thước, hình dáng trước khi chọn.",
-      "link": "https://shopee.vn/product/994690420/55263957712",
-      "category": "Nhà Cửa & Đời Sống",
-      "collections": "[\"gia-dinh-tiet-kiem\"]",
-      "visible": 1,
-      "sample": 0
-    },
-    {
-      "name": "Nước xả vải Hygiene Expert Care",
-      "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-me9tjg5umq690b",
-      "price": 48000,
-      "description": "Dùng trong bước xả quần áo sau khi giặt.",
-      "note": "Giá từ 48.000 ₫. Kiểm tra mùi, dung tích và số túi ở phân loại đã chọn.",
-      "link": "https://shopee.vn/product/1469685165/44267625240",
-      "category": "Giặt Giũ & Chăm Sóc Nhà Cửa",
-      "collections": "[\"gia-dinh-tiet-kiem\"]",
-      "visible": 1,
-      "sample": 0
-    },
-    {
-      "name": "Ly Chill 1 lít có quai và ống hút",
-      "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mrkze1aqvuv8d2",
-      "price": 46716,
-      "description": "Mang nước khi đi làm hoặc đi chơi.",
-      "note": "Kiểm tra phân loại có kèm ống hút, nắp và quai.",
-      "link": "https://shopee.vn/product/701911364/55414676155",
-      "category": "Nhà Cửa & Đời Sống",
-      "collections": "[\"gia-dinh-tiet-kiem\"]",
-      "visible": 1,
-      "sample": 0
-    },
-    {
-      "name": "Dây đèn LED giọt nước trang trí",
-      "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mh78k8ktvksrc2",
-      "price": 42000,
-      "description": "Tạo thêm ánh sáng cho góc trang trí Tết.",
-      "note": "Kiểm tra chiều dài, số bóng và nguồn điện. Dùng theo hướng dẫn về vị trí lắp của nhà bán.",
-      "link": "https://shopee.vn/product/1473015228/56851594454",
-      "category": "Nhà Cửa & Đời Sống",
-      "collections": "[\"gia-dinh-tiet-kiem\"]",
-      "visible": 1,
-      "sample": 0
-    },
-    {
-      "name": "Thảm bếp nỉ BEE MAT BT02",
-      "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mrv59p753mype3",
-      "price": 35100,
-      "description": "Đặt trước bồn rửa hoặc cạnh khu nấu ăn.",
-      "note": "Trang có nhiều lựa chọn. Kiểm tra giá áp dụng cho một tấm hay bộ hai tấm.",
-      "link": "https://shopee.vn/product/1650619433/43483555199",
-      "category": "Nhà Cửa & Đời Sống",
-      "collections": "[\"gia-dinh-tiet-kiem\"]",
-      "visible": 1,
-      "sample": 0
-    },
-    {
-      "name": "Bút gel Thiên Long Fasgel GEL-068",
-      "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miffyxt089vk88",
-      "price": 27500,
-      "description": "Viết ghi chú, bài tập và danh sách mua sắm.",
-      "note": "Giá từ 27.500 ₫. Chọn số bút và màu mực trước khi đặt.",
-      "link": "https://shopee.vn/product/368671137/43023869146",
-      "category": "Văn Phòng Phẩm",
-      "collections": "[\"gia-dinh-tiet-kiem\"]",
-      "visible": 1,
-      "sample": 0
-    },
-    {
-      "name": "Bao lì xì Tết 2027 mẫu dê vàng",
-      "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-muke2rfcx89617",
-      "price": 17850,
-      "description": "Chuẩn bị bao mừng tuổi cùng một mẫu cho cả nhà.",
-      "note": "Kiểm tra số bao mỗi gói và nguyên tắc chọn mẫu của shop.",
-      "link": "https://shopee.vn/product/434300098/42073192169",
-      "category": "Văn Phòng Phẩm",
-      "collections": "[\"gia-dinh-tiet-kiem\"]",
-      "visible": 1,
-      "sample": 0
-    }
-  ]
+  "batches": {
+    "shopee-bestsellers-2026-12": [
+      {
+        "name": "Hộp đựng bàn chải treo tường Figure Haven",
+        "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mtn7ngo5ni1168",
+        "price": 126000,
+        "description": "Gom bàn chải và tuýp kem cạnh lavabo.",
+        "note": "Giá ghi nhận sau voucher. Kiểm tra kích thước, nắp và cách gắn tường.",
+        "link": "https://shopee.vn/product/1587559755/44816579315",
+        "category": "Đồ Dùng & Sắp Xếp",
+        "collections": "[\"gia-dinh-tiet-kiem\"]",
+        "visible": 1,
+        "sample": 0,
+        "sold_count": 2928,
+        "sold_period": "30d"
+      },
+      {
+        "name": "Túi treo đựng đồ 5 ngăn Hrold",
+        "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mnmhlacg658ob2",
+        "price": 85000,
+        "description": "Tận dụng mặt sau cửa để cất khăn, tất và đồ nhỏ.",
+        "note": "Kiểm tra độ dày cửa và phân loại có kèm móc treo.",
+        "link": "https://shopee.vn/product/1739552382/57959663493",
+        "category": "Đồ Dùng & Sắp Xếp",
+        "collections": "[\"gia-dinh-tiet-kiem\"]",
+        "visible": 1,
+        "sample": 0,
+        "sold_count": 2495,
+        "sold_period": "30d"
+      },
+      {
+        "name": "Cây lau kẹp xoay 360° TopGia",
+        "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-muedsfhpzshs61",
+        "price": 79000,
+        "description": "Kẹp khăn để lau sàn và các góc dưới bàn.",
+        "note": "Kiểm tra phân loại có cả thân cây lau và khăn.",
+        "link": "https://shopee.vn/product/550942423/47767854569",
+        "category": "Giặt Giũ & Chăm Sóc Nhà Cửa",
+        "collections": "[\"gia-dinh-tiet-kiem\"]",
+        "visible": 1,
+        "sample": 0,
+        "sold_count": 3045,
+        "sold_period": "30d"
+      },
+      {
+        "name": "Lô túi rác Inochi có quai 4 cuộn",
+        "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mpk1r9zsymtcb0",
+        "price": 75530,
+        "description": "Thay túi rác cho nhiều thùng trong nhà.",
+        "note": "Xem kích thước túi và chọn phân loại đủ bốn cuộn.",
+        "link": "https://shopee.vn/product/634792583/28724320465",
+        "category": "Giặt Giũ & Chăm Sóc Nhà Cửa",
+        "collections": "[\"gia-dinh-tiet-kiem\"]",
+        "visible": 1,
+        "sample": 0,
+        "sold_count": 3126,
+        "sold_period": "30d"
+      },
+      {
+        "name": "Lịch để bàn 2027 M.Y Calendar",
+        "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mu4nnm1f6qrlf5",
+        "price": 72000,
+        "description": "Xem lịch âm và ghi chú ngày giỗ, lịch nghỉ hoặc việc gia đình.",
+        "note": "Kiểm tra mẫu, kích thước và bố cục lịch âm trước khi đặt.",
+        "link": "https://shopee.vn/product/1451947204/54352312940",
+        "category": "Văn Phòng Phẩm",
+        "collections": "[\"gia-dinh-tiet-kiem\"]",
+        "visible": 1,
+        "sample": 0,
+        "sold_count": 760,
+        "sold_period": "30d"
+      },
+      {
+        "name": "Kệ hẹp di động CozyHome 3 tầng",
+        "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mumui2ofg8w972",
+        "price": 66640,
+        "description": "Tận dụng khe hẹp cạnh tủ để xếp đồ nhỏ.",
+        "note": "Đo chiều rộng khe. Chọn đúng bản ba tầng và kiểm tra bánh xe đi kèm.",
+        "link": "https://shopee.vn/product/743540116/19376968953",
+        "category": "Đồ Dùng & Sắp Xếp",
+        "collections": "[\"gia-dinh-tiet-kiem\"]",
+        "visible": 1,
+        "sample": 0,
+        "sold_count": 1737,
+        "sold_period": "30d"
+      },
+      {
+        "name": "Khăn trải bàn PVC bo chun Bao Nón Lá",
+        "image": "https://down-vn.img.susercontent.com/file/vn-11134201-81ztc-msr28qnbcao470",
+        "price": 55000,
+        "description": "Che mặt bàn khi ăn uống và dễ lau dọn sau bữa.",
+        "note": "Đo mặt bàn và đối chiếu kích thước, hình dáng trước khi chọn.",
+        "link": "https://shopee.vn/product/994690420/55263957712",
+        "category": "Nhà Cửa & Đời Sống",
+        "collections": "[\"gia-dinh-tiet-kiem\"]",
+        "visible": 1,
+        "sample": 0,
+        "sold_count": 4501,
+        "sold_period": "30d"
+      },
+      {
+        "name": "Nước xả vải Hygiene Expert Care",
+        "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-me9tjg5umq690b",
+        "price": 48000,
+        "description": "Dùng trong bước xả quần áo sau khi giặt.",
+        "note": "Giá từ 48.000 ₫. Kiểm tra mùi, dung tích và số túi ở phân loại đã chọn.",
+        "link": "https://shopee.vn/product/1469685165/44267625240",
+        "category": "Giặt Giũ & Chăm Sóc Nhà Cửa",
+        "collections": "[\"gia-dinh-tiet-kiem\"]",
+        "visible": 1,
+        "sample": 0,
+        "sold_count": 11285,
+        "sold_period": "30d"
+      },
+      {
+        "name": "Ly Chill 1 lít có quai và ống hút",
+        "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mrkze1aqvuv8d2",
+        "price": 46716,
+        "description": "Mang nước khi đi làm hoặc đi chơi.",
+        "note": "Kiểm tra phân loại có kèm ống hút, nắp và quai.",
+        "link": "https://shopee.vn/product/701911364/55414676155",
+        "category": "Nhà Cửa & Đời Sống",
+        "collections": "[\"gia-dinh-tiet-kiem\"]",
+        "visible": 1,
+        "sample": 0,
+        "sold_count": 2063,
+        "sold_period": "30d"
+      },
+      {
+        "name": "Dây đèn LED giọt nước trang trí",
+        "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mh78k8ktvksrc2",
+        "price": 42000,
+        "description": "Tạo thêm ánh sáng cho góc trang trí Tết.",
+        "note": "Kiểm tra chiều dài, số bóng và nguồn điện. Dùng theo hướng dẫn về vị trí lắp của nhà bán.",
+        "link": "https://shopee.vn/product/1473015228/56851594454",
+        "category": "Nhà Cửa & Đời Sống",
+        "collections": "[\"gia-dinh-tiet-kiem\"]",
+        "visible": 1,
+        "sample": 0,
+        "sold_count": 1730,
+        "sold_period": "30d"
+      },
+      {
+        "name": "Thảm bếp nỉ BEE MAT BT02",
+        "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mrv59p753mype3",
+        "price": 35100,
+        "description": "Đặt trước bồn rửa hoặc cạnh khu nấu ăn.",
+        "note": "Trang có nhiều lựa chọn. Kiểm tra giá áp dụng cho một tấm hay bộ hai tấm.",
+        "link": "https://shopee.vn/product/1650619433/43483555199",
+        "category": "Nhà Cửa & Đời Sống",
+        "collections": "[\"gia-dinh-tiet-kiem\"]",
+        "visible": 1,
+        "sample": 0,
+        "sold_count": 3156,
+        "sold_period": "30d"
+      },
+      {
+        "name": "Bút gel Thiên Long Fasgel GEL-068",
+        "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miffyxt089vk88",
+        "price": 27500,
+        "description": "Viết ghi chú, bài tập và danh sách mua sắm.",
+        "note": "Giá từ 27.500 ₫. Chọn số bút và màu mực trước khi đặt.",
+        "link": "https://shopee.vn/product/368671137/43023869146",
+        "category": "Văn Phòng Phẩm",
+        "collections": "[\"gia-dinh-tiet-kiem\"]",
+        "visible": 1,
+        "sample": 0,
+        "sold_count": 807,
+        "sold_period": "30d"
+      },
+      {
+        "name": "Bao lì xì Tết 2027 mẫu dê vàng",
+        "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-muke2rfcx89617",
+        "price": 17850,
+        "description": "Chuẩn bị bao mừng tuổi cùng một mẫu cho cả nhà.",
+        "note": "Kiểm tra số bao mỗi gói và nguyên tắc chọn mẫu của shop.",
+        "link": "https://shopee.vn/product/434300098/42073192169",
+        "category": "Văn Phòng Phẩm",
+        "collections": "[\"gia-dinh-tiet-kiem\"]",
+        "visible": 1,
+        "sample": 0,
+        "sold_count": 778,
+        "sold_period": "30d"
+      }
+    ],
+    "shopee-bestsellers-2026-12-round-2": [
+      {
+        "name": "Nước giặt Lix Basic túi 3,1 kg",
+        "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mojgd7ya4lji8f",
+        "price": 112000,
+        "description": "Túi nước giặt cỡ lớn dùng cho nhu cầu giặt thường xuyên.",
+        "note": "Kiểm tra mùi và đúng dung lượng 3,1 kg. Khoảng 5.681 lượt bán trong 30 ngày theo ShopeeAnalytics. Ghi nhận ngày 08/12/2026.",
+        "link": "https://shopee.vn/product/779607831/49360980980",
+        "category": "Giặt Giũ & Chăm Sóc Nhà Cửa",
+        "collections": "[\"gia-dinh-tiet-kiem\"]",
+        "visible": 1,
+        "sample": 0,
+        "sold_count": 5681,
+        "sold_period": "30d"
+      },
+      {
+        "name": "Combo 10 đôi tất cổ cao Upper You",
+        "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mw6ukr0z4ohxfc",
+        "price": 73800,
+        "description": "Tất cổ cao màu trơn để thay hằng ngày.",
+        "note": "Giá Shopee hiển thị khi kiểm tra. Chọn đúng combo 10 đôi, kiểm tra màu và cỡ. Khoảng 12.403 lượt bán trong 30 ngày theo ShopeeAnalytics. Ghi nhận ngày 08/12/2026.",
+        "link": "https://shopee.vn/product/834756665/25020326108",
+        "category": "Thời Trang Nam",
+        "collections": "[\"gia-dinh-tiet-kiem\"]",
+        "visible": 1,
+        "sample": 0,
+        "sold_count": 12403,
+        "sold_period": "30d"
+      },
+      {
+        "name": "Combo 5 bịch giấy rút đáy Elène",
+        "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mv5fui5itc061f",
+        "price": 60000,
+        "description": "Giấy rút ba lớp dùng ở bàn ăn hoặc phòng khách.",
+        "note": "Kiểm tra đúng phân loại 5 bịch và số tờ mỗi bịch. Khoảng 6.858 lượt bán trong 30 ngày theo ShopeeAnalytics. Ghi nhận ngày 08/12/2026.",
+        "link": "https://shopee.vn/product/1495287390/56013234450",
+        "category": "Giặt Giũ & Chăm Sóc Nhà Cửa",
+        "collections": "[\"gia-dinh-tiet-kiem\"]",
+        "visible": 1,
+        "sample": 0,
+        "sold_count": 6858,
+        "sold_period": "30d"
+      },
+      {
+        "name": "Miếng vệ sinh kính BENTOMOP",
+        "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mvbkalkpasjn31",
+        "price": 55001,
+        "description": "Dùng chà cặn nước trên kính, gương và gạch theo hướng dẫn của nhà bán.",
+        "note": "Giá tham khảo từ ShopeeAnalytics. Kiểm tra bề mặt sử dụng, phân loại và ưu đãi. Khoảng 8.751 lượt bán trong 30 ngày. Ghi nhận ngày 08/12/2026.",
+        "link": "https://shopee.vn/product/36642910/44385445015",
+        "category": "Giặt Giũ & Chăm Sóc Nhà Cửa",
+        "collections": "[\"gia-dinh-tiet-kiem\"]",
+        "visible": 1,
+        "sample": 0,
+        "sold_count": 8751,
+        "sold_period": "30d"
+      },
+      {
+        "name": "Lưới silicone cố định cành hoa",
+        "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mt7ng93owwe86b",
+        "price": 45000,
+        "description": "Giữ các cành hoa ở vị trí mong muốn khi cắm bình.",
+        "note": "Giá thấp nhất ghi nhận của listing. Xem số miếng và đường kính phù hợp miệng bình. Khoảng 7.400 lượt bán trong 30 ngày theo ShopeeAnalytics. Ghi nhận ngày 08/12/2026.",
+        "link": "https://shopee.vn/product/1659714003/55521090133",
+        "category": "Nhà Cửa & Đời Sống",
+        "collections": "[\"gia-dinh-tiet-kiem\"]",
+        "visible": 1,
+        "sample": 0,
+        "sold_count": 7400,
+        "sold_period": "30d"
+      },
+      {
+        "name": "Kéo cắt giấy gập gọn Deli",
+        "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-msf4ydrnxngl19",
+        "price": 42000,
+        "description": "Dùng cắt giấy thủ công hoặc chuẩn bị đồ dùng học tập.",
+        "note": "Giá từ 42.000 ₫. Kiểm tra kích thước, cách gập và độ tuổi phù hợp. Khoảng 2.534 lượt bán trong 30 ngày theo ShopeeAnalytics. Ghi nhận ngày 08/12/2026.",
+        "link": "https://shopee.vn/product/348955539/53363907397",
+        "category": "Văn Phòng Phẩm",
+        "collections": "[\"gia-dinh-tiet-kiem\"]",
+        "visible": 1,
+        "sample": 0,
+        "sold_count": 2534,
+        "sold_period": "30d"
+      },
+      {
+        "name": "Kéo nhà bếp SAM SMART",
+        "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mqke0873zaq606",
+        "price": 40000,
+        "description": "Dùng sơ chế thực phẩm và cắt nguyên liệu trong bếp.",
+        "note": "Giá từ 40.000 ₫. Kiểm tra giá phân loại kéo và kích thước. Khoảng 2.613 lượt bán trong 30 ngày theo ShopeeAnalytics. Ghi nhận ngày 08/12/2026.",
+        "link": "https://shopee.vn/product/765989773/45958626396",
+        "category": "Nhà Cửa & Đời Sống",
+        "collections": "[\"gia-dinh-tiet-kiem\"]",
+        "visible": 1,
+        "sample": 0,
+        "sold_count": 2613,
+        "sold_period": "30d"
+      },
+      {
+        "name": "Nước rửa chén Sunlight dạng túi",
+        "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mmse108l7lz5bb",
+        "price": 37900,
+        "description": "Dùng châm lại chai nước rửa chén đang dùng ở nhà.",
+        "note": "Giá tham khảo từ ShopeeAnalytics. Chọn dung tích túi nhỏ và kiểm tra giá lúc đặt. Khoảng 2.605 lượt bán trong 30 ngày. Ghi nhận ngày 08/12/2026.",
+        "link": "https://shopee.vn/product/1138761704/26221365906",
+        "category": "Giặt Giũ & Chăm Sóc Nhà Cửa",
+        "collections": "[\"gia-dinh-tiet-kiem\"]",
+        "visible": 1,
+        "sample": 0,
+        "sold_count": 2605,
+        "sold_period": "30d"
+      },
+      {
+        "name": "Rong biển giòn O’FOOD",
+        "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-murmdxjlppu1d5",
+        "price": 34000,
+        "description": "Dùng trộn với cơm hoặc ăn kèm món mặn.",
+        "note": "Kiểm tra hương vị, khối lượng và hạn dùng. Khoảng 11.365 lượt bán trong 30 ngày theo ShopeeAnalytics. Ghi nhận ngày 08/12/2026.",
+        "link": "https://shopee.vn/product/380225859/11208223198",
+        "category": "Bách Hóa Online",
+        "collections": "[\"gia-dinh-tiet-kiem\"]",
+        "visible": 1,
+        "sample": 0,
+        "sold_count": 11365,
+        "sold_period": "30d"
+      },
+      {
+        "name": "Băng xóa Deli",
+        "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-muvldodfhjie0f",
+        "price": 16000,
+        "description": "Che lỗi viết trên giấy để có thể viết lại lên cùng vị trí.",
+        "note": "Kiểm tra chiều dài băng và số cây theo phân loại. Khoảng 1.227 lượt bán trong 30 ngày theo ShopeeAnalytics. Ghi nhận ngày 08/12/2026.",
+        "link": "https://shopee.vn/product/348955539/27554313799",
+        "category": "Văn Phòng Phẩm",
+        "collections": "[\"gia-dinh-tiet-kiem\"]",
+        "visible": 1,
+        "sample": 0,
+        "sold_count": 1227,
+        "sold_period": "30d"
+      }
+    ]
+  }
 }

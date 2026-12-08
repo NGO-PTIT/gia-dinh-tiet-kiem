@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { budgets, catalogUpdates, filterProducts, money } from './catalog.js';
+import { budgets, catalogUpdates, filterProducts, money, soldLabel } from './catalog.js';
 import Admin from './admin.jsx';
 import { trackVisit } from './visits.js';
 import './style.css';
@@ -24,7 +24,7 @@ function Icon({ name, size = 20 }) {
 }
 
 function Brand() {
-  return <a href="/" className="brand"><span className="brand-icon"><Icon name="bag" /></span> Đồ Hay <strong>Mỗi Ngày</strong></a>;
+  return <a href="/" className="brand"><span className="brand-icon"><Icon name="bag" /></span> Gia đình <strong>tiết kiệm</strong></a>;
 }
 
 function Header({ initialQuery = '' }) {
@@ -53,6 +53,7 @@ function Product({ product }) {
       <h3>{product.name}</h3>
       <div className="price">{money(product.price)}</div>
       <small>Giá tham khảo{product.sample ? ' · giá minh họa' : ''}</small>
+      {product.sold_count != null && <span className="product-sold">{soldLabel(product.sold_count, product.sold_period)}</span>}
       <p>{product.description}</p>
       <a className="buy" href={'/go/' + product.id} target="_blank" rel="noopener sponsored" aria-label={'Mua ngay: ' + product.name + ' trên Shopee (mở tab mới)'}>Mua ngay <Icon name="external" size={16} /></a>
     </div>
@@ -82,7 +83,7 @@ function Shop({ data, slug }) {
   const collection = data.collections.find(item => item.slug === slug);
   const collectionName = collection?.name;
   useEffect(() => {
-    if (collectionName) document.title = collectionName + ' · Đồ Hay Mỗi Ngày';
+    if (collectionName) document.title = collectionName;
     if (window.location.hash === '#san-pham' || window.location.hash === '#bo-suu-tap') {
       document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
     }
